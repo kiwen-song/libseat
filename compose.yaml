@@ -1,0 +1,57 @@
+# 单机部署：Go API + 常驻 OCR。API 只绑定宿主机回环地址，由宿主机上的
+# Caddy/Nginx 终止 HTTPS（示例见 deploy/）。OCR 不暴露端口，仅在内部网络可达。
+name: libseat
+
+services:
+  api:
+    build: .
+    image: libseat-api:local
+    env_file: .env
+    environment:
+      HTTP_ADDR: 0.0.0.0:7790
+      DATABASE_PATH: /data/libseat.db
+      OCR_URL: http://ocr:7791
+    ports:
+      - "127.0.0.1:7790:7790"
+    volumes:
+      - libseat-data:/data
+    depends_on:
+      ocr:
+        condition: service_healthy
+    restart: unless-stopped
+    stop_grace_period: 45s
+    read_only: true
+    tmpfs: ["/tmp"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    deploy:
+      resources:
+        limits: { cpus: "1.0", memory: 512M }
+    networks: [internal, egress]
+
+  ocr:
+    build: ./ocr
+    image: libseat-ocr:local
+    environment:
+      OCR_INTERNAL_TOKEN: ${OCR_INTERNAL_TOKEN:?set OCR_INTERNAL_TOKEN in .env}
+      OCR_LISTEN_HOST: 0.0.0.0
+      OCR_LISTEN_PORT: "7791"
+      OCR_MODEL_THREADS: ${OCR_MODEL_THREADS:-1}
+    restart: unless-stopped
+    stop_grace_period: 15s
+    read_only: true
+    tmpfs: ["/tmp"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    deploy:
+      resources:
+        limits: { cpus: "1.0", memory: 1G }
+    networks: [internal]
+
+volumes:
+  libseat-data:
+
+networks:
+  internal:
+    internal: true
+  egress: {}

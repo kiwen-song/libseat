@@ -1,0 +1,26 @@
+[Unit]
+Description=libseat OCR worker (ddddocr, loopback only)
+After=network.target
+
+[Service]
+Type=simple
+User=libseat
+Group=libseat
+UMask=0077
+WorkingDirectory=/opt/libseat/ocr
+EnvironmentFile=/etc/libseat/ocr.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/libseat/.venv/bin/python -s server.py
+Restart=on-failure
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=15
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+MemoryHigh=512M
+MemoryMax=768M
+
+[Install]
+WantedBy=multi-user.target

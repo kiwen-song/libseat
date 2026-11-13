@@ -1,0 +1,46 @@
+# Runtime configuration and credentials. Only empty examples are published.
+.env
+.env.*
+*.env
+*.env.*
+!.env.example
+!*.env.example
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Local data, binaries, environments, and backups.
+/var/
+/data/
+/bin/
+/build/
+/dist/
+/.venv/
+__pycache__/
+.pytest_cache/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.log
+*.pyc
+*.bak
+*.backup
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+
+# Per-instance Nginx configuration; deploy/nginx.conf is the public template.
+/deploy/nginx.*.conf
+
+# Editor and OS files.
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

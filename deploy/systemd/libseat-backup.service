@@ -1,0 +1,16 @@
+[Unit]
+Description=libseat consistent SQLite snapshot
+
+[Service]
+Type=oneshot
+User=libseat
+Group=libseat
+UMask=0077
+EnvironmentFile=/etc/libseat/libseat.env
+ExecStart=/bin/sh -c '/opt/libseat/bin/backup --output /var/backups/libseat/libseat-$(date +%%Y%%m%%d-%%H%%M%%S).db'
+ExecStartPost=/usr/bin/find /var/backups/libseat -maxdepth 1 -type f -name libseat-????????-??????.db -mtime +6 -delete
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/libseat /var/backups/libseat
