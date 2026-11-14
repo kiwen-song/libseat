@@ -1,0 +1,82 @@
+{
+  "date": "2026-11-07",
+  "app_name": "座约",
+  "application_id": "com.zuoyue.app",
+  "version_name": "1.1.1",
+  "version_code": 3,
+  "build_mode": "release",
+  "entrypoint": "lib/main.dart",
+  "build_command": "flutter build apk --release --target=lib/main.dart",
+  "min_sdk": 24,
+  "target_sdk": 36,
+  "abis": [
+    "arm64-v8a",
+    "armeabi-v7a",
+    "x86_64"
+  ],
+  "artifact": "app/releases/zuoyue-1.1.1.apk",
+  "size_bytes": 58419085,
+  "sha256": "9a5d281238fe79c9bca6bad1cc3b88dce2c628d2fb4e35457570bf703ba553a1",
+  "signature_verified": true,
+  "signature_scheme": "APK v2",
+  "signing": "Android development certificate",
+  "default_service": "manual",
+  "automatic_entrypoint": "overflow menu",
+  "prominent_service_selector_present": false,
+  "manual_requires_app_server": false,
+  "school_base_url": "http://libseat.lnu.edu.cn",
+  "default_server": "",
+  "automatic_server_requires_https": true,
+  "cleartext_traffic_default": false,
+  "cleartext_traffic_exceptions": [
+    {
+      "domain": "libseat.lnu.edu.cn",
+      "include_subdomains": false
+    }
+  ],
+  "compiled_android_network_policy_verified": true,
+  "backup_allowed": false,
+  "default_renderer_emulator": {
+    "passed": false,
+    "reason": "Previously observed headless emulator SIGILL (132) with swangle and lavapipe; final APK retains default renderer, emulator checks use Skia"
+  },
+  "physical_device_tested": false,
+  "previous_release_physical_device_version": "1.1.0",
+  "previous_release_physical_device_report": "docs/app/usb-device-validation.json",
+  "real_school_tested": true,
+  "real_school_service": "manual direct",
+  "real_school_report": "docs/app/real-school-validation.json",
+  "real_cancellations_this_test": 1,
+  "known_cancellations_today": 2,
+  "remaining_cancellations_today": 1,
+  "flutter_tests_passed": 77,
+  "manual_native_checks_passed": 19,
+  "automatic_native_checks_passed": 15,
+  "android_process_recovery_checks_passed": 11,
+  "mock_protocol_checks_passed": 38,
+  "android_process_recovery_report": "docs/app/android-recovery-validation.json",
+  "installation_passed": true,
+  "cold_start": {
+    "passed": true,
+    "renderer": "Skia",
+    "total_time_ms": 1562,
+    "launch_extra": "--ez enable-impeller false"
+  },
+  "manual_login_form_passed": true,
+  "manual_editable_fields_count": 3,
+  "manual_server_field_present": false,
+  "manual_password_storage_option_present": false,
+  "automatic_login_form_passed": true,
+  "automatic_editable_fields_count": 4,
+  "app_runtime_exception_markers": [],
+  "final_release_checks_passed": 6,
+  "final_release_checks": [
+    "final Release installs and cold-starts into the compact manual home",
+    "Release automatic service lives in the overflow menu, dismissed by Android back",
+    "manual Release login has three fields and needs no App server",
+    "automatic Release login retains the server field and independent credential option",
+    "Material toolbar back and menu return work in the final Release",
+    "final Release has no App runtime exception markers"
+  ],
+  "automatic_https_placeholder_visually_confirmed": true
+}

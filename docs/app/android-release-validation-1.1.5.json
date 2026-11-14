@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-13",
+  "version": "1.1.5+7",
+  "platform": "Android 16 / API 36 emulator",
+  "renderer": "Skia",
+  "entrypoint": "lib/main.dart",
+  "artifact": "app/releases/zuoyue-1.1.5.apk",
+  "upgrade_from": "1.1.4+6",
+  "upgrade_without_data_clear": true,
+  "checks": [
+    "Release 1.1.5 installs over 1.1.4 with its existing App data",
+    "Upgrade from the old automatic page cold-starts into the manual home",
+    "Release home has refresh and manual booking without an automatic entry",
+    "Release My places automatic reservations above live notifications without a service caption",
+    "Release automatic form has weekdays and study start/end with an empty saved server",
+    "Release server editor contains no local test address",
+    "Nested automatic account returns to the automatic form with toolbar and Android back",
+    "Automatic toolbar back restores the manual account profile",
+    "Automatic Android back restores the manual account profile",
+    "My bottom navigation leaves the automatic flow and restores manual account",
+    "Home bottom navigation leaves the automatic flow for manual booking",
+    "Force-stop from automatic reservations restarts in manual mode",
+    "Manual release login retains three empty fields and device password storage",
+    "Release navigation and cold restart have no App runtime exception markers"
+  ],
+  "checks_count": 14,
+  "cold_start_output": "Starting: Intent { cmp=com.zuoyue.app/com.zuoyue.zuoyue.MainActivity (has extras) }\nStatus: ok\nLaunchState: COLD\nActivity: com.zuoyue.app/com.zuoyue.zuoyue.MainActivity\nTotalTime: 753\nWaitTime: 756\nComplete",
+  "credentials_entered": false,
+  "real_school_requests": false,
+  "app_runtime_exception_markers": []
+}

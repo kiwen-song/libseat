@@ -1,0 +1,6 @@
+*.apk binary
+*.png binary
+*.jar binary
+
+# Preserve the Windows launcher and accept its native CRLF line endings.
+app/android/gradlew.bat -text whitespace=cr-at-eol

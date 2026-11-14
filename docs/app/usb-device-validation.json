@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-07",
+  "connection": "USB via Windows ADB",
+  "model": "PJE110",
+  "android_version": "16",
+  "api_level": 36,
+  "application_id": "com.zuoyue.app",
+  "version_name": "1.1.0",
+  "installation_passed": true,
+  "activity_launch_status": "ok",
+  "cold_start_total_time_ms": 509,
+  "renderer_override_used": false,
+  "renderer_log": [],
+  "app_runtime_exception_markers": [],
+  "home_ui_verified": false,
+  "home_ui_verification_limit": "Phone was locked and dozing; App activity was behind NotificationShade",
+  "business_flow_tested": false,
+  "real_school_tested": false
+}

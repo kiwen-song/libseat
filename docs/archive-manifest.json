@@ -1,0 +1,1856 @@
+{
+  "format_version": 1,
+  "archive_date": "2026-11-14",
+  "repository": "https://github.com/kiwen-song/libseat-server",
+  "previous_commit": "e722f99f063ae8b7848ac0653c60d3c541307b90",
+  "scope": "Tracked project files; local runtime data, credentials and build caches are excluded by .gitignore.",
+  "file_count": 369,
+  "total_bytes": 363737865,
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 164,
+      "sha256": "4d348aefeb069e0d5b17e8680815e52d33860e91e1b5f5b4693bb86006e29401"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 513,
+      "sha256": "5bba3ca7971167c6d47149287880aeb898f7ea3219b721b8aa09ca1527f8a7ff"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3691,
+      "sha256": "898ab2c223b594f7478bdc83a36358aadcd2138598ec03f50bfa19b13e687aa5"
+    },
+    {
+      "path": "app/.gitignore",
+      "bytes": 822,
+      "sha256": "cce0591d4cff0a1b507f4a72c8a5bebae1cdfdc9283b112b7384ead8b114bc76"
+    },
+    {
+      "path": "app/.metadata",
+      "bytes": 1114,
+      "sha256": "b17fa3fa01d85f56f8d25a6d62a815f33907ef0756385016ccf788ea2502701a"
+    },
+    {
+      "path": "app/README.md",
+      "bytes": 13202,
+      "sha256": "1b99f85b17c3367bc40612c9ae8e948413f2c3884fe51f71709f6c965db77b11"
+    },
+    {
+      "path": "app/analysis_options.yaml",
+      "bytes": 1487,
+      "sha256": "92808b5cfd2ab6193a124faa355f0050d4e7c2fbe09c474a4f88f9f02e021711"
+    },
+    {
+      "path": "app/android/.gitignore",
+      "bytes": 212,
+      "sha256": "4b5a480e56e119de4d695821df2db34bf9a2da19ce0aef34aed6fabc91718606"
+    },
+    {
+      "path": "app/android/app/build.gradle.kts",
+      "bytes": 2439,
+      "sha256": "9757328d1022c0a319ec30e8d757b588ebc3eb981afec39e55fab0124daffd87"
+    },
+    {
+      "path": "app/android/app/src/debug/AndroidManifest.xml",
+      "bytes": 645,
+      "sha256": "be9b8326e30d5d7bb8a1ec98180bf2dc37016ef723e2f1f5f4ababd6f376adb8"
+    },
+    {
+      "path": "app/android/app/src/debug/res/xml/network_security_config.xml",
+      "bytes": 228,
+      "sha256": "a1d7aabc7d95e89dc5228786a98483e57a4abb40233d38d90d8e7168026799bf"
+    },
+    {
+      "path": "app/android/app/src/main/AndroidManifest.xml",
+      "bytes": 3455,
+      "sha256": "e39f75206a60ee06e95b4583b24953ef58d3cfd034e668a822b7adcfbdb5f6c5"
+    },
+    {
+      "path": "app/android/app/src/main/kotlin/com/zuoyue/zuoyue/LiveNotifier.kt",
+      "bytes": 12104,
+      "sha256": "80b1c4f8b5463859b6bd7b240f33350bb095f6fdeec7e46460115bed512848b4"
+    },
+    {
+      "path": "app/android/app/src/main/kotlin/com/zuoyue/zuoyue/MainActivity.kt",
+      "bytes": 4492,
+      "sha256": "6c6c3f5df06b905f03601cb11362137ba65854718cd8d7e8234239b78adbd386"
+    },
+    {
+      "path": "app/android/app/src/main/kotlin/com/zuoyue/zuoyue/OemLive.kt",
+      "bytes": 3108,
+      "sha256": "5739e220d966b1e7090cf4f782874ee097877bbc054a597144bb4956d00b0c78"
+    },
+    {
+      "path": "app/android/app/src/main/res/drawable-v21/launch_background.xml",
+      "bytes": 247,
+      "sha256": "1188cf711f86ce7243d4b358adf7fe354eba8ad4ee3c3d98b5ed47bbe177e507"
+    },
+    {
+      "path": "app/android/app/src/main/res/drawable/ic_launcher_background.xml",
+      "bytes": 334,
+      "sha256": "f999ec1fc24c067f70ae1542ec2f9ef338dc8c475f6d1d731a0ec34357351862"
+    },
+    {
+      "path": "app/android/app/src/main/res/drawable/ic_stat_seat.xml",
+      "bytes": 526,
+      "sha256": "63da33a21ff5c98a35f19810342161ab6a9609d3d930d906c62d00cc9c3536b1"
+    },
+    {
+      "path": "app/android/app/src/main/res/drawable/launch_background.xml",
+      "bytes": 247,
+      "sha256": "1188cf711f86ce7243d4b358adf7fe354eba8ad4ee3c3d98b5ed47bbe177e507"
+    },
+    {
+      "path": "app/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
+      "bytes": 337,
+      "sha256": "842dadc46ea1fcd1a407c3c252e532c18e16424f05279b07cbc2a8b6d20eabc3"
+    },
+    {
+      "path": "app/android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+      "bytes": 2420,
+      "sha256": "0875d724dbeb29e3861960c92d034fccc0a0fdbe7656e0e0c75e8ceea7fe77b0"
+    },
+    {
+      "path": "app/android/app/src/main/res/mipmap-hdpi/ic_launcher_foreground.png",
+      "bytes": 2129,
+      "sha256": "cddcec9ca1e414c7bc21027e4a18f5011bafb68ad2dc8b10cf5a638135d407e7"
+    },
+    {
+      "path": "app/android/app/src/main/res/mipmap-hdpi/ic_launcher_monochrome.png",
+      "bytes": 1892,
+      "sha256": "2379ad9f6af808da0e61bb8ba542fe5b626f5749fe04fae084e00f06c5e911f9"
+    },
+    {
+      "path": "app/android/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+      "bytes": 1695,
+      "sha256": "6774c60e48af1062bd0973a6cad8469e8a6b7aeee4acadc0bf643e7219b7621f"
+    },
+    {
+      "path": "app/android/app/src/main/res/mipmap-mdpi/ic_launcher_foreground.png",
+      "bytes": 1364,
+      "sha256": "cae59b9c2c049c6debe9870eb266db3eea7d768f1398c9d10b35e59751ed387f"
+    },
+    {
+      "path": "app/android/app/src/main/res/mipmap-mdpi/ic_launcher_monochrome.png",
+      "bytes": 1210,
+      "sha256": "0448bf1e6ca0cff4351721069dc3f84a06cee805a2013ce8a005b6d8dace9b42"
+    },
+    {
+      "path": "app/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+      "bytes": 3263,
+      "sha256": "a7eb943d91ae82f40bf496dd92cc15c5897d89b149fd130b3aced0f7bb71fd0c"
+    },
+    {
+      "path": "app/android/app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.png",
+      "bytes": 2794,
+      "sha256": "585665c60ac65025f8ad2fde4cb1f45157277be15bb9d620390440ed411daab0"
+    },
+    {
+      "path": "app/android/app/src/main/res/mipmap-xhdpi/ic_launcher_monochrome.png",
+      "bytes": 2525,
+      "sha256": "8c7b21bab8dba291b29e2f32a5347f18d846902e4c027b9b185d462b962c3306"
+    },
+    {
+      "path": "app/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+      "bytes": 4685,
+      "sha256": "04d0ace8d85f18b16aff8110f4fe7b2d7064f64db3596af122e6d62f2c1bfe9c"
+    },
+    {
+      "path": "app/android/app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.png",
+      "bytes": 4294,
+      "sha256": "5d3a6818b9446c0f7e0fd08d69a47a5adbcd5f7d838cf67e01d241f9bd5725e2"
+    },
+    {
+      "path": "app/android/app/src/main/res/mipmap-xxhdpi/ic_launcher_monochrome.png",
+      "bytes": 3967,
+      "sha256": "fa2940d37d4b10d85ab9f918fc0332fcd320b1e4446ea5944f3bdc2a8f170b9d"
+    },
+    {
+      "path": "app/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "bytes": 6362,
+      "sha256": "9acb9ad9e6c8d853a2b2052c497b5cbe1a54de1b35e6dc49cdc84b5bcc5bf158"
+    },
+    {
+      "path": "app/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png",
+      "bytes": 5946,
+      "sha256": "4526f1dbfda3e15ae3545ca4dca7005eb0ac91a99e1312e4403cac063ba91ced"
+    },
+    {
+      "path": "app/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_monochrome.png",
+      "bytes": 5454,
+      "sha256": "6c8ef26f83a3916e1b76bddbadb4bd2c75292990aad6e41a27dd3c73ac738488"
+    },
+    {
+      "path": "app/android/app/src/main/res/values-night-v31/styles.xml",
+      "bytes": 560,
+      "sha256": "5fa60bb724efcfebd26be78daf5c1d1112a989957066e0815f2e5f179f8bd03c"
+    },
+    {
+      "path": "app/android/app/src/main/res/values-night/colors.xml",
+      "bytes": 110,
+      "sha256": "bcf9578b2ce747acf14b6368789194c1d841918ccdedc325574d34ca4232b2ee"
+    },
+    {
+      "path": "app/android/app/src/main/res/values-night/styles.xml",
+      "bytes": 989,
+      "sha256": "2c48347772fe3207940480922c4cef56b33a4a56eacff0819c818118974dfcfa"
+    },
+    {
+      "path": "app/android/app/src/main/res/values-v31/styles.xml",
+      "bytes": 560,
+      "sha256": "b5a4267d5610c25ec5bd706398247bbee0195bfe64186b87a735a924715973a9"
+    },
+    {
+      "path": "app/android/app/src/main/res/values/colors.xml",
+      "bytes": 110,
+      "sha256": "f35c696865d3d7d0cff8e01114cc4489f5218dff4d0b1625e3fedfee86aaa36a"
+    },
+    {
+      "path": "app/android/app/src/main/res/values/styles.xml",
+      "bytes": 990,
+      "sha256": "43adb3c7cc6a8571eb5f46d5d2520ea62d66571c64228e0cd61c8aff2e3fb899"
+    },
+    {
+      "path": "app/android/app/src/main/res/xml/network_security_config.xml",
+      "bytes": 290,
+      "sha256": "04c7535569979a9c5153d0052bc5a7c2cf2e626db4676b8150581e54cc58d85c"
+    },
+    {
+      "path": "app/android/app/src/profile/AndroidManifest.xml",
+      "bytes": 645,
+      "sha256": "be9b8326e30d5d7bb8a1ec98180bf2dc37016ef723e2f1f5f4ababd6f376adb8"
+    },
+    {
+      "path": "app/android/build.gradle.kts",
+      "bytes": 537,
+      "sha256": "6a26dba2cb8dfba1e74f540b0d17a89d96c1301d3c3bfda14348bed257fddcba"
+    },
+    {
+      "path": "app/android/gradle.properties",
+      "bytes": 300,
+      "sha256": "0f82b18017fba6bb5ce3aa4b2d1a00c9382fc8aae7b1d9326e44b18abd66d80b"
+    },
+    {
+      "path": "app/android/gradle/wrapper/gradle-wrapper.jar",
+      "bytes": 53636,
+      "sha256": "16caeaf66d57a0d1d2087fef6a97efa62de8da69afa5b908f40db35afc4342da"
+    },
+    {
+      "path": "app/android/gradle/wrapper/gradle-wrapper.properties",
+      "bytes": 202,
+      "sha256": "b690d26223576fe4e63889fad9a00df81945cb870b9476cc5a563152a1a88a74"
+    },
+    {
+      "path": "app/android/gradlew",
+      "bytes": 4971,
+      "sha256": "ec56c02543666d92d9ac5ae7fcc48f88ce4de0deb8b7f9b39928ca46f68c1b2b"
+    },
+    {
+      "path": "app/android/gradlew.bat",
+      "bytes": 2404,
+      "sha256": "c13c6e91b9a517783976de213d46398c661ea9e17651376d7301e839eaedcc62"
+    },
+    {
+      "path": "app/android/settings.gradle.kts",
+      "bytes": 770,
+      "sha256": "016759283e88ade6eba92910583feeef88b962839b957aa414296afd2952d122"
+    },
+    {
+      "path": "app/assets/brand/icon.svg",
+      "bytes": 818,
+      "sha256": "f4b90021d46081b1e9406a2c62ac385c52ec2cf54175a5fc4835dea832cb8403"
+    },
+    {
+      "path": "app/integration_test/app_flow_test.dart",
+      "bytes": 17895,
+      "sha256": "f1e148ae888ce0f614b73f217dfbf513e587d048334656bc6b23d0748636cd6b"
+    },
+    {
+      "path": "app/integration_test/direct_flow_test.dart",
+      "bytes": 21257,
+      "sha256": "3bf8291cce48d40878f4b5989e1b418564196dd51ab7de7c7c7e40b4a9c4a2d0"
+    },
+    {
+      "path": "app/ios/.gitignore",
+      "bytes": 569,
+      "sha256": "37380775aeb2499662b7aca80f4ac4c95ae827c3ba2bfa179aa3e9af4812c623"
+    },
+    {
+      "path": "app/ios/Flutter/AppFrameworkInfo.plist",
+      "bytes": 720,
+      "sha256": "da12038f9b2688a8a26160fea2609fa8fcb11421448c109f09c0f573efe7698d"
+    },
+    {
+      "path": "app/ios/Flutter/Debug.xcconfig",
+      "bytes": 30,
+      "sha256": "a82d7765b37116ee4821d2cd1d65942febf8032353757ffb0826eabde785b4a6"
+    },
+    {
+      "path": "app/ios/Flutter/Release.xcconfig",
+      "bytes": 30,
+      "sha256": "a82d7765b37116ee4821d2cd1d65942febf8032353757ffb0826eabde785b4a6"
+    },
+    {
+      "path": "app/ios/Runner.xcodeproj/project.pbxproj",
+      "bytes": 25719,
+      "sha256": "f82506e53726e344df8f8dd79b34061b915bb9b31009b02e3e380eea34b343fb"
+    },
+    {
+      "path": "app/ios/Runner.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+      "bytes": 135,
+      "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+    },
+    {
+      "path": "app/ios/Runner.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist",
+      "bytes": 238,
+      "sha256": "dfa0f9bb85b95ccba9c6811adadf8cb407fb5d52088e89db83ebc308ec448542"
+    },
+    {
+      "path": "app/ios/Runner.xcodeproj/project.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings",
+      "bytes": 226,
+      "sha256": "11b247bc6796892d67c9a821d18604db4dd6a880981b34f38460b9866e6b247f"
+    },
+    {
+      "path": "app/ios/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme",
+      "bytes": 4717,
+      "sha256": "9fbce429f56243561dd437a527136c9f9ed77165e3b271b923faf236cfcd0484"
+    },
+    {
+      "path": "app/ios/Runner.xcworkspace/contents.xcworkspacedata",
+      "bytes": 152,
+      "sha256": "46c3c9702ff7c5584e11c954d943cfb6e07fb26e3fbd072ddbc0f388aa352de1"
+    },
+    {
+      "path": "app/ios/Runner.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist",
+      "bytes": 238,
+      "sha256": "dfa0f9bb85b95ccba9c6811adadf8cb407fb5d52088e89db83ebc308ec448542"
+    },
+    {
+      "path": "app/ios/Runner.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings",
+      "bytes": 226,
+      "sha256": "11b247bc6796892d67c9a821d18604db4dd6a880981b34f38460b9866e6b247f"
+    },
+    {
+      "path": "app/ios/Runner/AppDelegate.swift",
+      "bytes": 539,
+      "sha256": "451c6d9ba0a2b3ff43092ea349c60fa79a91f1158b915eb29dbdd357cb95d7b8"
+    },
+    {
+      "path": "app/ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json",
+      "bytes": 2519,
+      "sha256": "3b1e214f466ffedff74baa5598ad5c4421130eea6bc8d57b8fe23435e8280ae4"
+    },
+    {
+      "path": "app/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+      "bytes": 23434,
+      "sha256": "27b22b3de8ff10a4dcdfb9f77cdb4acf35643392839b3557e160bd7299f6cc8c"
+    },
+    {
+      "path": "app/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@1x.png",
+      "bytes": 562,
+      "sha256": "40787b40c604ca03ddce701d99b8a9529e5bf93865464b9d3cbc14e0fd8ab671"
+    },
+    {
+      "path": "app/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@2x.png",
+      "bytes": 1064,
+      "sha256": "20c335d7755c79041c2d0ef81f7c39186b38cd602f981ed308a99f65863d530d"
+    },
+    {
+      "path": "app/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@3x.png",
+      "bytes": 1501,
+      "sha256": "ca84fc99eae49716170f0e817a0d5d0750e58319a5e4cc7092a196bc6d9efc47"
+    },
+    {
+      "path": "app/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@1x.png",
+      "bytes": 752,
+      "sha256": "f92d6ca36b58fa8afbe8d1d9ecfb678af1b638d0e67d16ca529d0119c60259d5"
+    },
+    {
+      "path": "app/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@2x.png",
+      "bytes": 1428,
+      "sha256": "ab2a0549a14394aab786bc14ac8884f3bec3237ca88c6b28ba984e03c1af7b96"
+    },
+    {
+      "path": "app/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@3x.png",
+      "bytes": 2069,
+      "sha256": "2c1ee94aaf3d73479c7bc5c42f5c485028487985a9e7f35bbd3d3ccbd353867f"
+    },
+    {
+      "path": "app/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@1x.png",
+      "bytes": 1064,
+      "sha256": "20c335d7755c79041c2d0ef81f7c39186b38cd602f981ed308a99f65863d530d"
+    },
+    {
+      "path": "app/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@2x.png",
+      "bytes": 1922,
+      "sha256": "849684bd3828eb08173ce0e8e3a50ebd4bd503964048b25e844fd7809bd50777"
+    },
+    {
+      "path": "app/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@3x.png",
+      "bytes": 2817,
+      "sha256": "29bb7807dc1160fc665f092be308ef8b7636b2e8b0855b84c6b2f42f1b1f21e4"
+    },
+    {
+      "path": "app/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@2x.png",
+      "bytes": 2817,
+      "sha256": "29bb7807dc1160fc665f092be308ef8b7636b2e8b0855b84c6b2f42f1b1f21e4"
+    },
+    {
+      "path": "app/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@3x.png",
+      "bytes": 4107,
+      "sha256": "6dd3d0b1c0cfc935381d66c5d1b92d721b43bcaf74acb51e39adc542a0e757a0"
+    },
+    {
+      "path": "app/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@1x.png",
+      "bytes": 1861,
+      "sha256": "0ac31f20097fb4e3024dc70b063eba25a03098aeec999a4d49d1e8ec32a1660d"
+    },
+    {
+      "path": "app/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@2x.png",
+      "bytes": 3513,
+      "sha256": "64b765d133fe72f08b49aa24d1be68be39b0385cc044d8fef43dc805b531ca1c"
+    },
+    {
+      "path": "app/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-83.5x83.5@2x.png",
+      "bytes": 3753,
+      "sha256": "9125fdc9433784c61120ec6d8793bd337529c1f76a30ef374fd2dbe5f698a16a"
+    },
+    {
+      "path": "app/ios/Runner/Assets.xcassets/LaunchImage.imageset/Contents.json",
+      "bytes": 391,
+      "sha256": "ccc7950fd5f5b82067c85f667940a9d59189151460761ece8098ca78daa19469"
+    },
+    {
+      "path": "app/ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage.png",
+      "bytes": 68,
+      "sha256": "93ae7d494fad0fb30cbf3ae746a39c4bc7a0f8bbf87fbb587a3f3c01f3c5ce20"
+    },
+    {
+      "path": "app/ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@2x.png",
+      "bytes": 68,
+      "sha256": "93ae7d494fad0fb30cbf3ae746a39c4bc7a0f8bbf87fbb587a3f3c01f3c5ce20"
+    },
+    {
+      "path": "app/ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@3x.png",
+      "bytes": 68,
+      "sha256": "93ae7d494fad0fb30cbf3ae746a39c4bc7a0f8bbf87fbb587a3f3c01f3c5ce20"
+    },
+    {
+      "path": "app/ios/Runner/Assets.xcassets/LaunchImage.imageset/README.md",
+      "bytes": 336,
+      "sha256": "a985b626c4f7546a8ba392d135e9226c3547c8e2b46895f5f2bdf40d7b14ef9f"
+    },
+    {
+      "path": "app/ios/Runner/Base.lproj/LaunchScreen.storyboard",
+      "bytes": 2377,
+      "sha256": "857e61203b3deafb05766d8fcda898b86a7cb6f3d5e385ecc9926c4d698215e9"
+    },
+    {
+      "path": "app/ios/Runner/Base.lproj/Main.storyboard",
+      "bytes": 1605,
+      "sha256": "fd367b6c43006d61b730f674970dd48b9f662c8f2264e52ffc1558102a2c9f2d"
+    },
+    {
+      "path": "app/ios/Runner/Info.plist",
+      "bytes": 2478,
+      "sha256": "867a6dc8fcd45b7382af9ab365641a7d825f504d3c6c3af74705e9a1266a192b"
+    },
+    {
+      "path": "app/ios/Runner/Runner-Bridging-Header.h",
+      "bytes": 38,
+      "sha256": "1a8d11d01d1cc92c650c9c9ed35299240052d4683a15a719a2315ef44185e074"
+    },
+    {
+      "path": "app/ios/Runner/SceneDelegate.swift",
+      "bytes": 76,
+      "sha256": "add68b905971dedfcc0d0b5b7118030de5925ba8c081ad9815463699e3a444ad"
+    },
+    {
+      "path": "app/ios/RunnerTests/RunnerTests.swift",
+      "bytes": 285,
+      "sha256": "5e8f4908dacea6f29b2a790e4d38bf5fded69096063f9a27a2f21584d62b30c0"
+    },
+    {
+      "path": "app/lib/main.dart",
+      "bytes": 8325,
+      "sha256": "94c168deb9ad6bbe6d1171c12f68a85869e566309683cb0965a66e1bfeb2c906"
+    },
+    {
+      "path": "app/lib/src/api/api_client.dart",
+      "bytes": 19720,
+      "sha256": "239f7323420c21f7383c1078be685b0a0eb52ab8ffa175fc3f015d9c1f0ff9a5"
+    },
+    {
+      "path": "app/lib/src/api/direct_api_client.dart",
+      "bytes": 30313,
+      "sha256": "52b194dd725b8a2a0a4377c9b7b15c2990f762bc726f6681eaa3a338d4e1fe32"
+    },
+    {
+      "path": "app/lib/src/api/direct_planner.dart",
+      "bytes": 11470,
+      "sha256": "ecbb405b69b80759c8530b32bef410dd4a9ac2e867022bd6950f6d452c56fe85"
+    },
+    {
+      "path": "app/lib/src/api/models.dart",
+      "bytes": 21723,
+      "sha256": "0e4548b9cc6008efbaa27423d2b0b81a6ea1b0f2ccc9118da7c7a1a3bd76900b"
+    },
+    {
+      "path": "app/lib/src/api/school_client.dart",
+      "bytes": 21771,
+      "sha256": "1716edcc640b6288ece6b10caf299bf0e8359e61b2045bee50876e56a9150950"
+    },
+    {
+      "path": "app/lib/src/api/seat_search.dart",
+      "bytes": 7204,
+      "sha256": "2222b37548b773897057593a118fc092d120f6b0a8df64a0367209ff52ac59f2"
+    },
+    {
+      "path": "app/lib/src/icons.dart",
+      "bytes": 3443,
+      "sha256": "7a0854e0c2607395ef246ca7d054edd4e06922efbf7ca4d325a892aa9cc54563"
+    },
+    {
+      "path": "app/lib/src/live/live_status.dart",
+      "bytes": 9445,
+      "sha256": "80286bdd1009fed34aa8bd2abd4abbea1b6b9d0db3cfa3489c45bfda58ad5388"
+    },
+    {
+      "path": "app/lib/src/scope.dart",
+      "bytes": 920,
+      "sha256": "c1e32a7860e4348c9ebe26f18a5001bbde11dcfd34e7875f8011dfdee9e450af"
+    },
+    {
+      "path": "app/lib/src/state/app_state.dart",
+      "bytes": 106708,
+      "sha256": "cdefdb3753d1f5c3f2f0742c4752f78543ac03a79b03e6b6a30eb4e7f466db6e"
+    },
+    {
+      "path": "app/lib/src/state/saved_command.dart",
+      "bytes": 1393,
+      "sha256": "feda4d84e008b9d2859c78d96b14d1b5930d13e83b26aad8cc52601c499b96bb"
+    },
+    {
+      "path": "app/lib/src/state/service_preferences.dart",
+      "bytes": 708,
+      "sha256": "33d332de646cdb785f35332d08b4a2eed13da29ebfacfebbdbdba327230722ec"
+    },
+    {
+      "path": "app/lib/src/theme.dart",
+      "bytes": 8546,
+      "sha256": "8b2c15780218589c47e02996581f84852eb844427df28ccd9f9b742dac815801"
+    },
+    {
+      "path": "app/lib/src/ui/bento.dart",
+      "bytes": 9947,
+      "sha256": "8f86188ab16bc2fe6fa9e28dd1539a9e49bfeb44febcba1b4480fe2e871c5731"
+    },
+    {
+      "path": "app/lib/src/ui/fields.dart",
+      "bytes": 13492,
+      "sha256": "06f688dfb401bbcf56d4ac6b799d41cf32c5581186f7f8c74f24f7667dc3a471"
+    },
+    {
+      "path": "app/lib/src/ui/flows.dart",
+      "bytes": 57566,
+      "sha256": "978071765257f303582822e065ec2ceb3f9585ca1f8f4d4cdfd20c4ccd25ff12"
+    },
+    {
+      "path": "app/lib/src/ui/home.dart",
+      "bytes": 36657,
+      "sha256": "172d15c8cd5e093a1ed2fbfa500cf220fa52520c9f594bc4e462c1cdc9d4f797"
+    },
+    {
+      "path": "app/lib/src/ui/kit.dart",
+      "bytes": 28378,
+      "sha256": "890f1c420fba5fe85273076aad4f7ffab9cc5be9e9dee464e66d5cd4de5a831a"
+    },
+    {
+      "path": "app/lib/src/ui/me.dart",
+      "bytes": 37659,
+      "sha256": "adae621730859eb2ad994483fd5ec988f2181a42a83f3bc3b35761e460f69a38"
+    },
+    {
+      "path": "app/lib/src/ui/orb.dart",
+      "bytes": 7865,
+      "sha256": "fefcb058947c6d5c8a25d5cef364fe68d3e235f5ffedcf83a1e63eb0196462e8"
+    },
+    {
+      "path": "app/lib/src/ui/seats.dart",
+      "bytes": 13608,
+      "sha256": "e70ed6f402da2e56bd9fc597a6c495cb9db794558da2988070ceebc31c5a61af"
+    },
+    {
+      "path": "app/lib/src/ui/service_menu.dart",
+      "bytes": 595,
+      "sha256": "406e4a1414d747d8670e239a974445e7af3620d74809d62a88a4cbe86b16fbfa"
+    },
+    {
+      "path": "app/lib/src/ui/sheet.dart",
+      "bytes": 16207,
+      "sha256": "59a862c722889f9174971b8652e3dcdb0000c25e5a8619342f728c91afba30e8"
+    },
+    {
+      "path": "app/lib/src/ui/shell.dart",
+      "bytes": 9761,
+      "sha256": "478f3b9cb83c85454ba995ea472023696d750f51bc9a2e6058bda5619a715677"
+    },
+    {
+      "path": "app/lib/src/util/time.dart",
+      "bytes": 4328,
+      "sha256": "f1bfa510f3d4904ee387cacacf2a0db2f377d63a102dbf49cc2dacadd756f28c"
+    },
+    {
+      "path": "app/pubspec.lock",
+      "bytes": 20789,
+      "sha256": "1214580082ab303ae20ccadac7b666ddc69cffbca3d214d343432ccdf849a5b4"
+    },
+    {
+      "path": "app/pubspec.yaml",
+      "bytes": 4063,
+      "sha256": "57a366cb88add557a1d47906c6074db1aec244e048f88a25f2d3e60b4133fdbb"
+    },
+    {
+      "path": "app/releases/zuoyue-1.1.0.apk",
+      "bytes": 57828509,
+      "sha256": "4cc07f099bc9d26b2aa9d1677313944e7c61673ec212d0dbe8faad0786a70985"
+    },
+    {
+      "path": "app/releases/zuoyue-1.1.0.apk.sha256",
+      "bytes": 83,
+      "sha256": "22c0aceb72f87a1ed474f5f3033bf9077665811de587f2a771f9e9c9fc30547d"
+    },
+    {
+      "path": "app/releases/zuoyue-1.1.1.apk",
+      "bytes": 58419085,
+      "sha256": "9a5d281238fe79c9bca6bad1cc3b88dce2c628d2fb4e35457570bf703ba553a1"
+    },
+    {
+      "path": "app/releases/zuoyue-1.1.1.apk.sha256",
+      "bytes": 83,
+      "sha256": "aaded14c882c2541ccd8d55c3d01e2e280eabde76566af6a84d9b3761696b58f"
+    },
+    {
+      "path": "app/releases/zuoyue-1.1.2.apk",
+      "bytes": 58435469,
+      "sha256": "1e751bc3900db9fd6ff62f00977acaaed15bbe13f00b24d2b785b41ff4be9694"
+    },
+    {
+      "path": "app/releases/zuoyue-1.1.2.apk.sha256",
+      "bytes": 83,
+      "sha256": "5434b36d0c65697a6ab9853154d5a4bbd0426e77a9b32b6fb8ed024c628e9a64"
+    },
+    {
+      "path": "app/releases/zuoyue-1.1.3.apk",
+      "bytes": 58386577,
+      "sha256": "127dd898fcb851723b9c3ab47431aa5dcf9595ae6df3cbbad55c2ab7a33a08cc"
+    },
+    {
+      "path": "app/releases/zuoyue-1.1.3.apk.sha256",
+      "bytes": 83,
+      "sha256": "793688edfaaeb3409a6238a776482ad2f4efe896e5600b3d4351bc6e0b859440"
+    },
+    {
+      "path": "app/releases/zuoyue-1.1.4.apk",
+      "bytes": 58517649,
+      "sha256": "8a51f7ec49b82ee3e05f6441c77f532d1eed8dae03cde74d9dfe4571e34a59e6"
+    },
+    {
+      "path": "app/releases/zuoyue-1.1.4.apk.sha256",
+      "bytes": 83,
+      "sha256": "f70858adc849c11ee888d5bc6167b9914c0d2d1ffe800a0f6f68b7748777323a"
+    },
+    {
+      "path": "app/releases/zuoyue-1.1.5.apk",
+      "bytes": 58517649,
+      "sha256": "0c408a7b137718286f1e1aed49ab92a744668e0013c0ee4b5d2170fce414feaa"
+    },
+    {
+      "path": "app/releases/zuoyue-1.1.5.apk.sha256",
+      "bytes": 83,
+      "sha256": "f1b03e21376cf503575a0678faab6f2966d769943a00780e25545d73cda015aa"
+    },
+    {
+      "path": "app/test/api_recovery_test.dart",
+      "bytes": 6761,
+      "sha256": "fcba651391c20fe46591f1760b372bc58a6e2456d2c2f54374ada13179bb03de"
+    },
+    {
+      "path": "app/test/automation_test.dart",
+      "bytes": 14592,
+      "sha256": "ba0f3701eea361a2010c1a6be21818b2284e8071d2a096e8c814e205d68704c0"
+    },
+    {
+      "path": "app/test/direct_service_test.dart",
+      "bytes": 38236,
+      "sha256": "1a3ec32ed179656757f82a1d1b902a0658660fa3a76702b0ae9d608db0235534"
+    },
+    {
+      "path": "app/test/fixtures/captcha.png",
+      "bytes": 551,
+      "sha256": "07383407dde9f1be211da0ac7ad0d0dfddd16e0bb4a46813a4a7a68369b351e4"
+    },
+    {
+      "path": "app/test/interaction_test.dart",
+      "bytes": 18202,
+      "sha256": "2caf12bb898a68943e0191085fbd1080dfc65e1320b4b16a6e43124c239dd663"
+    },
+    {
+      "path": "app/test/live_status_test.dart",
+      "bytes": 2964,
+      "sha256": "69dc41c3e79cbd912b865b633e2d7f8e1674975d5aece0a9ea19d73ced39f18a"
+    },
+    {
+      "path": "app/test/seat_search_test.dart",
+      "bytes": 14285,
+      "sha256": "342550872f1ccecf01c408d18f6a912a6abd7e8884a9dfa242e20d1c923c634b"
+    },
+    {
+      "path": "app/test/seat_ui_test.dart",
+      "bytes": 4647,
+      "sha256": "6d9cf7e0c60891696954c3d5171449b97e73e905fc1910ecff252731d7fe7735"
+    },
+    {
+      "path": "app/test/state_recovery_test.dart",
+      "bytes": 28573,
+      "sha256": "fc9b463796714a4e60b986b376fae10ad0ea1a89f5a5c1e7eb2ad8d8a4df5ccd"
+    },
+    {
+      "path": "app/test/support.dart",
+      "bytes": 1424,
+      "sha256": "822a67579aa1bbdc9c1ba97dc89d92c71c7c0e7e13417740767910be0bfbbebf"
+    },
+    {
+      "path": "app/test/ui_test.dart",
+      "bytes": 21172,
+      "sha256": "775e5bf30a21702da9fe132ef3953154b1762cea74260af96182bdb555eaad8f"
+    },
+    {
+      "path": "app/test/unit_test.dart",
+      "bytes": 12183,
+      "sha256": "ed4133032f959e2cf444abae95bb4dfb7a6a790a6f7acf6c6aece4488096f2f3"
+    },
+    {
+      "path": "app/test_driver/app_driver.dart",
+      "bytes": 1078,
+      "sha256": "48187259edd46495ae94ecbe5c3623363f78020f2fc8f9ba5eb6a9065ff6e74a"
+    },
+    {
+      "path": "app/tool/check_android.sh",
+      "bytes": 1336,
+      "sha256": "6da74054dc22ee3854472a0d02fdcb80d4dd7aed93bca7269227ead78a04d6c2"
+    },
+    {
+      "path": "app/tool/check_mock_protocol.py",
+      "bytes": 14203,
+      "sha256": "b00b036e65402499cb318837bb629de2a015a695ca3b22b8058cfec1c29bcfa1"
+    },
+    {
+      "path": "app/tool/generate_ios_icons.py",
+      "bytes": 1292,
+      "sha256": "d4413c04c03d1de8d3494cc01b96b635c544365b34ce474390c098fbf2e8fc7a"
+    },
+    {
+      "path": "app/tool/live_demo.dart",
+      "bytes": 3320,
+      "sha256": "30ce9f64b327152134df72cd480535caf56e6dd5126dfb2750c627c0e40bd573"
+    },
+    {
+      "path": "app/tool/mock_school.py",
+      "bytes": 55559,
+      "sha256": "f2fa14db4e080725284ffb8652c502a4c4fbc23fcc01301e60551d6f2038ff4b"
+    },
+    {
+      "path": "app/tool/run_dev_backend.sh",
+      "bytes": 4082,
+      "sha256": "9cfd2a0b701467ca1617effeea0fdc49e75f4ed948bb63ea4c269dcdbd443a05"
+    },
+    {
+      "path": "app/tool/verify_android_recovery.py",
+      "bytes": 13799,
+      "sha256": "630b5f458162aba482183511c4c541b71e393695334c7c0c459e39390ff458f5"
+    },
+    {
+      "path": "app/tool/verify_dev_flow.py",
+      "bytes": 16062,
+      "sha256": "cb69fd30095cbfe2399b9299a5883a2e26b2537c3b1dbbb601adaeb4160955f6"
+    },
+    {
+      "path": "backend-go/.dockerignore",
+      "bytes": 61,
+      "sha256": "700be33c54552cc1b0a71e8f847e06e909b98ff29e043b5b00443fb2f69b51f2"
+    },
+    {
+      "path": "backend-go/.env.example",
+      "bytes": 2344,
+      "sha256": "2bd5bdfc2fb86d5200dd142757c54e0fe70d70efa76f22d1997b6bd264cf013e"
+    },
+    {
+      "path": "backend-go/.github/workflows/ci.yml",
+      "bytes": 990,
+      "sha256": "1569fa06ad259a43b277a1a5fec59211bfd65a042d8703c61e9ac7efd6ac1ed1"
+    },
+    {
+      "path": "backend-go/.gitignore",
+      "bytes": 678,
+      "sha256": "38dc6cb75521ef7259dc8ecf9fad97a61aac3033fcb8443f7aaf04e1af826f43"
+    },
+    {
+      "path": "backend-go/CONTRIBUTING.md",
+      "bytes": 1030,
+      "sha256": "14ffdc4157c352771d8967685151596d39fef4d95a705f52a5146571eaf7b940"
+    },
+    {
+      "path": "backend-go/Dockerfile",
+      "bytes": 924,
+      "sha256": "f6f5a7909cae4b292d5b26ad1b1611b88aebf7c34cdce8556e47316b82110f24"
+    },
+    {
+      "path": "backend-go/LICENSE",
+      "bytes": 1077,
+      "sha256": "93364f9d855b4e7fc39775f3c9490704036da8af77b93fdb713c819e6dd225b9"
+    },
+    {
+      "path": "backend-go/Makefile",
+      "bytes": 1374,
+      "sha256": "ae4bdc2b67df5d5e0c30133c2eaac4f96274b77482959ce2583b3f595c431c6b"
+    },
+    {
+      "path": "backend-go/README.md",
+      "bytes": 7734,
+      "sha256": "ff9ade1a8082426aac050900e6c41509e7df45dc1aac20a17f10f08116765dd7"
+    },
+    {
+      "path": "backend-go/api/openapi.yaml",
+      "bytes": 381604,
+      "sha256": "cb90567d16170a3fb51ca34ae1b61bd6e86c02f3c6682c0228bc0169323ef510"
+    },
+    {
+      "path": "backend-go/cmd/apidoc/main.go",
+      "bytes": 529,
+      "sha256": "8787e1f791fb3f4931dcf40edb43fb585bade7bde6414e3b9f87226dd8bc80ab"
+    },
+    {
+      "path": "backend-go/cmd/backup/main.go",
+      "bytes": 791,
+      "sha256": "ab516daf90af4d14635afe9af1e0d121715921e2c9e9a7a87c482e45a3e201bf"
+    },
+    {
+      "path": "backend-go/cmd/keygen/main.go",
+      "bytes": 499,
+      "sha256": "a5a2c72dce4564339cbb247a6d5a506810b76f1dab2592b55abd040b3fd8b365"
+    },
+    {
+      "path": "backend-go/cmd/migrate/main.go",
+      "bytes": 548,
+      "sha256": "4e841bed56c5e2fa1ea5e469f384beeb58e22282cb56d9604bb38370974f2000"
+    },
+    {
+      "path": "backend-go/cmd/server/main.go",
+      "bytes": 3729,
+      "sha256": "e8ce20c5205b0783f3967bc145228f901a2c8dfbf1e54504079f8156424e9ca6"
+    },
+    {
+      "path": "backend-go/compose.yaml",
+      "bytes": 1421,
+      "sha256": "1f5a163c2dfd2d99fda6c340df64ca9726742e43e73c2247dd77777148faacc8"
+    },
+    {
+      "path": "backend-go/deploy/Caddyfile",
+      "bytes": 835,
+      "sha256": "a1b50f24d525412de048ea49bae81456a800a33b84e41306db7c4b6e6cd0c286"
+    },
+    {
+      "path": "backend-go/deploy/check-health.py",
+      "bytes": 2587,
+      "sha256": "17e21d75132488a05ddf8bdb7fd696d36f1bedb42612fa4ebc838153fbe49583"
+    },
+    {
+      "path": "backend-go/deploy/nginx.conf",
+      "bytes": 2029,
+      "sha256": "771bbdf181e289ce0d08acd948cdb88d23b5dc1a44f34084c6fa85e7ec197fb1"
+    },
+    {
+      "path": "backend-go/deploy/nginx.libseat.leafzen.xyz.conf",
+      "bytes": 2054,
+      "sha256": "dbe5cd5bfc654922c620146f3cde217deb44e5cb2033a696de296cb1dca46327"
+    },
+    {
+      "path": "backend-go/deploy/ocr-linux-amd64-py313.lock",
+      "bytes": 783,
+      "sha256": "8bb15a7373a040b0730cf8dd79dfd46c07c8d5a8a33641bf83adb3fc0e36caff"
+    },
+    {
+      "path": "backend-go/deploy/ocr.env.example",
+      "bytes": 284,
+      "sha256": "9655f92cb90d0111360d92b31a45ddca6c085f1d8d426505475c18b9482fe291"
+    },
+    {
+      "path": "backend-go/deploy/systemd/libseat-api.service",
+      "bytes": 595,
+      "sha256": "8591793227487ca1b3d306fdc09f4a42af9e1a69a11e454a3c589328a054ff2d"
+    },
+    {
+      "path": "backend-go/deploy/systemd/libseat-backup.service",
+      "bytes": 522,
+      "sha256": "1b161af798e99aafca70dd8aaf6d9154da9c47419aef4b9a770646276cbb4ec1"
+    },
+    {
+      "path": "backend-go/deploy/systemd/libseat-backup.timer",
+      "bytes": 148,
+      "sha256": "2a7e76fc1f94c63e95e96c6c4db6b076721d234c36489222f1a8e725c0febd98"
+    },
+    {
+      "path": "backend-go/deploy/systemd/libseat-ocr.service",
+      "bytes": 520,
+      "sha256": "2b431a8231e75a30535b83e2eba8dedffe8739d01c3fc0ced5523bc35fa4820e"
+    },
+    {
+      "path": "backend-go/docs/api.md",
+      "bytes": 208024,
+      "sha256": "daeff2c4002ff5fac51ddde58f4870c60e4ad4d04e0ff96775cda1e308640858"
+    },
+    {
+      "path": "backend-go/docs/app-integration-transcript.md",
+      "bytes": 17911,
+      "sha256": "bf07d22545db5bc0fa0bf774cf4fcb5bc8b86fa6921d3e92ded9c7d4bd4af98e"
+    },
+    {
+      "path": "backend-go/docs/app-integration.md",
+      "bytes": 15289,
+      "sha256": "edebe70442c816e22f6bfbfee4719b68d632c7340ac649a0eff5830392c9118b"
+    },
+    {
+      "path": "backend-go/docs/architecture.md",
+      "bytes": 8521,
+      "sha256": "1fdcff3d7275a61a277f6afbf829822f6b3c0b77c9303ef1075dc3a3ac5fa896"
+    },
+    {
+      "path": "backend-go/docs/ecs-edgeone.md",
+      "bytes": 9476,
+      "sha256": "4daf6161958842000e6762a77ca7a58acf94cb44490c058aa26e4b3bcb47a568"
+    },
+    {
+      "path": "backend-go/docs/operations.md",
+      "bytes": 10988,
+      "sha256": "c487d93bbb30843c4e2aefda2222cc9281078b7a3789711a156dac45543ba8f9"
+    },
+    {
+      "path": "backend-go/docs/validation.md",
+      "bytes": 9713,
+      "sha256": "a1731b5a27e709873172e107743150dd0e9b5a9c7b09f486dfc78c2d172b3dc9"
+    },
+    {
+      "path": "backend-go/go.mod",
+      "bytes": 551,
+      "sha256": "7f749ad1ffdda947255f0306259963ffa0b5c598714fe3f0942b3ea908c42151"
+    },
+    {
+      "path": "backend-go/go.sum",
+      "bytes": 4302,
+      "sha256": "f6bd7e00d66e468568b5467974149327f6ad23029d20814d6641b0c802946b2b"
+    },
+    {
+      "path": "backend-go/internal/auth/crypto.go",
+      "bytes": 3318,
+      "sha256": "2d8daffc1756cc2632e0620f50b052de65f7b44e39043ecb8fc68b26380d2ded"
+    },
+    {
+      "path": "backend-go/internal/auth/crypto_test.go",
+      "bytes": 2423,
+      "sha256": "5b96989661406bd06cf08aed8bc34e0239d4d4c665e626e1ffbe8a8d611f39f5"
+    },
+    {
+      "path": "backend-go/internal/captcha/client.go",
+      "bytes": 7628,
+      "sha256": "22edeace7ed2651452b5fb12c481b9c0628228a27542c5b7f89e7576f77f7ba1"
+    },
+    {
+      "path": "backend-go/internal/captcha/client_test.go",
+      "bytes": 2769,
+      "sha256": "99d2087b8b32143dc24f030a29ffd94d6a74bad53779047dbb30bd5ca66da415"
+    },
+    {
+      "path": "backend-go/internal/config/config.go",
+      "bytes": 7185,
+      "sha256": "44868ff0bc310dff472a3d0eb4609d4b7d48a094652c379e8934f6104ab96e26"
+    },
+    {
+      "path": "backend-go/internal/config/config_test.go",
+      "bytes": 1003,
+      "sha256": "d2d7b1331ee6751f17325bf27c7ed5fb011667e544fd098bba0d0aa1155fa4c2"
+    },
+    {
+      "path": "backend-go/internal/domain/error.go",
+      "bytes": 1827,
+      "sha256": "7e8ecd5a4d3bfb06a6fab124b924fc71af47db61cb93df777af10a27d3c0e705"
+    },
+    {
+      "path": "backend-go/internal/domain/models.go",
+      "bytes": 15656,
+      "sha256": "51dcec8102a9ff7e2a7495dd094d3ecbed77cf87398f00f7b87984bb0a14786b"
+    },
+    {
+      "path": "backend-go/internal/domain/rules.go",
+      "bytes": 5796,
+      "sha256": "79029eee8162c0eabee1f21d6b0dbc9a58e9c57149ccae9cf9b2b3389553ea24"
+    },
+    {
+      "path": "backend-go/internal/httpapi/api.go",
+      "bytes": 12800,
+      "sha256": "2c0e305ccd6aeb5d90693af921a68eae138bfc79019d664af89757665f7e379c"
+    },
+    {
+      "path": "backend-go/internal/httpapi/apidoc_intro.go",
+      "bytes": 11083,
+      "sha256": "b6ffd5ba9e476c6568bc1f10b44309e83c91ddf738ae7347a9967da078c3f5bf"
+    },
+    {
+      "path": "backend-go/internal/httpapi/client_ip.go",
+      "bytes": 889,
+      "sha256": "d2e03683c67bbfcad2f8bf8832f7344cd865451a0ad0eca0b3ac90b176764015"
+    },
+    {
+      "path": "backend-go/internal/httpapi/client_ip_test.go",
+      "bytes": 1845,
+      "sha256": "d86cd526a084ac796243b0d4fe441fa1e2d59f57f7c3ccf9bc00f375ecb60aa6"
+    },
+    {
+      "path": "backend-go/internal/httpapi/dispatch.go",
+      "bytes": 14640,
+      "sha256": "5eb021d1711f79b40aa48a6a071ca527b1961cad2a842d236f450bef77bc63b6"
+    },
+    {
+      "path": "backend-go/internal/httpapi/events.go",
+      "bytes": 3102,
+      "sha256": "c9cfa675525f6c80a68455d98e7f53bf9e724fcce37f196286f9adbbf04d90b6"
+    },
+    {
+      "path": "backend-go/internal/httpapi/integration_test.go",
+      "bytes": 20783,
+      "sha256": "33502eb12f80046e583e3257914e33a5e014ce76a730da1741319435fe4fa3a7"
+    },
+    {
+      "path": "backend-go/internal/httpapi/json.go",
+      "bytes": 4258,
+      "sha256": "2fed82138b49b716c4dd28d6ce23bc98d77dd02f339ac06cb295c4d47ff51c08"
+    },
+    {
+      "path": "backend-go/internal/httpapi/openapi.go",
+      "bytes": 50759,
+      "sha256": "ae114c506ca436f4ff877f0a78b6f875ca78db2a416dcd94fea376558f0ffa4c"
+    },
+    {
+      "path": "backend-go/internal/httpapi/openapi_test.go",
+      "bytes": 1874,
+      "sha256": "897b9571c682d913b19dfde399beacd43c18345cbafaa6c3d592e4a646e95c9c"
+    },
+    {
+      "path": "backend-go/internal/httpapi/routes.go",
+      "bytes": 19385,
+      "sha256": "462afcdc726215098994a28e9775f86144ab37b080dbef2656af7d9a779303af"
+    },
+    {
+      "path": "backend-go/internal/httpapi/transcript_test.go",
+      "bytes": 6136,
+      "sha256": "2437cd485c4b7a0a0c0b6581b2be57cd8b44fb50545266bcdc2927181f0a322e"
+    },
+    {
+      "path": "backend-go/internal/notification/push.go",
+      "bytes": 426,
+      "sha256": "5bc284c94cd4071d74aed1dc4ca4ded0de500b5eafe822fff9ad334f5830ab92"
+    },
+    {
+      "path": "backend-go/internal/observability/metrics.go",
+      "bytes": 1561,
+      "sha256": "83a58de2128cfe721ae051bf168740bdf47a2c44e62cd832e09cef1068b5100e"
+    },
+    {
+      "path": "backend-go/internal/planner/planner.go",
+      "bytes": 10796,
+      "sha256": "cb92169493624d0e0fef4a4a00e03783194b4232c7cf4f4244af0be6266b703e"
+    },
+    {
+      "path": "backend-go/internal/planner/planner_test.go",
+      "bytes": 9085,
+      "sha256": "79e5bef0450f82b360af86ec1c7b80d2bcd171dae4dd96f55535adccabf56a66"
+    },
+    {
+      "path": "backend-go/internal/planner/timezone.go",
+      "bytes": 1077,
+      "sha256": "e9f1cf5980a59cc93707a0e34065ebc71c36ea59006905291504e772c46e8966"
+    },
+    {
+      "path": "backend-go/internal/provider/lnu/client.go",
+      "bytes": 23363,
+      "sha256": "f184bf8b1d499636870fc06b894bddc2ef92640b851f599d96a588ddb1f866be"
+    },
+    {
+      "path": "backend-go/internal/provider/lnu/client_test.go",
+      "bytes": 6313,
+      "sha256": "e040eac081bfa451c08faa6b4d274726b1f73ee839ca5532af5f5772f1048cf9"
+    },
+    {
+      "path": "backend-go/internal/provider/lnu/reservations.go",
+      "bytes": 4773,
+      "sha256": "d724844860260e20521c80ec9f15058db3cdad085ae042d3aab0e01dc1109c1a"
+    },
+    {
+      "path": "backend-go/internal/provider/send.go",
+      "bytes": 651,
+      "sha256": "ace2ad630678fecede79541cfa1cd02b8f468e937cb1a715bfa2a3a664c41917"
+    },
+    {
+      "path": "backend-go/internal/repository/sqlite/challenges.go",
+      "bytes": 3543,
+      "sha256": "fa3491e70de27cee6ffb54983eeffe3f30c9c1d28bbc38a25a36c515d2364ab1"
+    },
+    {
+      "path": "backend-go/internal/repository/sqlite/events.go",
+      "bytes": 7956,
+      "sha256": "cbf901f81dea90170b7dbc5e22b405b819d3d1b88c180e0f6d1d87625ad8e4f9"
+    },
+    {
+      "path": "backend-go/internal/repository/sqlite/idempotency.go",
+      "bytes": 2394,
+      "sha256": "17d427294e9cc5839e9ecffb9915df84d3ecc0a7f15d749585d7c089ded84085"
+    },
+    {
+      "path": "backend-go/internal/repository/sqlite/identity.go",
+      "bytes": 12422,
+      "sha256": "43a58f56062888e9b37630274837d0e53ee87abac3a7217d05a9c5e5abef836f"
+    },
+    {
+      "path": "backend-go/internal/repository/sqlite/leases.go",
+      "bytes": 8324,
+      "sha256": "aef69a20cf25f1cb02f1a8743681c62a32cbb1d321d35e2570e6e093014bb1fc"
+    },
+    {
+      "path": "backend-go/internal/repository/sqlite/store.go",
+      "bytes": 13965,
+      "sha256": "407b86ec7b5675755cbe5230f2bf8050d9a5ad61c5b355009604f2ecb0212853"
+    },
+    {
+      "path": "backend-go/internal/repository/sqlite/store_test.go",
+      "bytes": 4855,
+      "sha256": "a321d15907df03d464fdf751b189704907948a7b76f5ffda3040546dba071ec2"
+    },
+    {
+      "path": "backend-go/internal/service/accounts.go",
+      "bytes": 14303,
+      "sha256": "f90569bd41e86508ee7a17a79a9cbce669ebbb04e36ffb2cd103a7bf5002f96a"
+    },
+    {
+      "path": "backend-go/internal/service/auth.go",
+      "bytes": 17473,
+      "sha256": "0030be678024c0a75af9c7b2d7cb1394bff906560bf99215799f3fb649fabdae"
+    },
+    {
+      "path": "backend-go/internal/service/bookings.go",
+      "bytes": 15630,
+      "sha256": "1548a4fe71c33f3a488ff4153c292ce17a58785effb4c59fff8e33823b9c9b11"
+    },
+    {
+      "path": "backend-go/internal/service/dto.go",
+      "bytes": 10617,
+      "sha256": "76a1e04b69e504608fb9c56e1ee588a3877cdb7207996664d2c1654ec468146e"
+    },
+    {
+      "path": "backend-go/internal/service/execution.go",
+      "bytes": 14406,
+      "sha256": "b9a3ac0f9096c3db0c6b977e2ffab51e1921b10b21f508c1479cdb6442e429f4"
+    },
+    {
+      "path": "backend-go/internal/service/execution_bookings.go",
+      "bytes": 22088,
+      "sha256": "1b50ef99554f7064225799f0813a6982994c17f1e5e96189f1bd1e1efb1387b8"
+    },
+    {
+      "path": "backend-go/internal/service/execution_operations.go",
+      "bytes": 8184,
+      "sha256": "ca796f796cdae12ef241454f5049af310c62c79234e799ae98c74eb325ea6048"
+    },
+    {
+      "path": "backend-go/internal/service/integration_test.go",
+      "bytes": 12037,
+      "sha256": "8b6f5692e56aff749445f7e2bb1724f6da44ca6b4a1d013615f78e4508a01570"
+    },
+    {
+      "path": "backend-go/internal/service/library.go",
+      "bytes": 11421,
+      "sha256": "0af2cb57ea01d6c81f7e4e3dc7eec6ec59140e49e031b9ac95303bc23da2af90"
+    },
+    {
+      "path": "backend-go/internal/service/maintenance.go",
+      "bytes": 5087,
+      "sha256": "34ec7c62aa5717dd4d038b35dbce9f961e147415ae29efc641494f81a471f383"
+    },
+    {
+      "path": "backend-go/internal/service/notifications.go",
+      "bytes": 8061,
+      "sha256": "026d209d996283c99687bb459a912ddb63f556438b7fa230570cba51988a1237"
+    },
+    {
+      "path": "backend-go/internal/service/recovery_test.go",
+      "bytes": 9665,
+      "sha256": "4a71de111b5a46d07acc8b75667439376111904aa63ce17a8296f6d3414c2120"
+    },
+    {
+      "path": "backend-go/internal/service/reservations.go",
+      "bytes": 9996,
+      "sha256": "f00317c142928df5fe06d6f8017f383797fbf92f132884bc9ff6af76571fc272"
+    },
+    {
+      "path": "backend-go/internal/service/schedules.go",
+      "bytes": 10430,
+      "sha256": "26b5392a4d1d70c6cc1b163aab58619097ce592958482a1ee39b2ddd3860ee77"
+    },
+    {
+      "path": "backend-go/internal/service/schedules_test.go",
+      "bytes": 4135,
+      "sha256": "0e619e8c441f2f81dfc5d5a561e1c8ae1bf8491992ae12089decf50532b4dbee"
+    },
+    {
+      "path": "backend-go/internal/service/service.go",
+      "bytes": 8200,
+      "sha256": "5160cee3b65d4d66c4279cab78df838eab8401061f5ad3a5127ba4d2b89a1031"
+    },
+    {
+      "path": "backend-go/internal/service/sql_helpers.go",
+      "bytes": 129,
+      "sha256": "ac0409b2dbdf44b7a2e31a7d9e7802badfb255cdec413207c561867a47fcb937"
+    },
+    {
+      "path": "backend-go/internal/service/tasks.go",
+      "bytes": 9711,
+      "sha256": "fcad4773678f520b166eab15ffcc5c078a8522d805067d458c1bffae6eb468c4"
+    },
+    {
+      "path": "backend-go/internal/task/schedule.go",
+      "bytes": 3920,
+      "sha256": "a5c962b21343abd88f0ab83b39e48735c46d8480a4a18f758cbbe2c46a9857dc"
+    },
+    {
+      "path": "backend-go/internal/task/schedule_test.go",
+      "bytes": 3508,
+      "sha256": "d9531dec9ded8cfee95cef33bf1a29f2d42c400da0828d14db1d8e88ac93b2b9"
+    },
+    {
+      "path": "backend-go/internal/testutil/fixture.go",
+      "bytes": 15360,
+      "sha256": "85f5e238ec116ecdb72975cc55f3ee0e418188e180e98c34efe482638708457b"
+    },
+    {
+      "path": "backend-go/internal/worker/worker.go",
+      "bytes": 2904,
+      "sha256": "35277b05c00e3ec8287a02fae00244a3ef147563682b431a34b4fd07a2e787f8"
+    },
+    {
+      "path": "backend-go/migrations/001_identity.sql",
+      "bytes": 2717,
+      "sha256": "b808049aef37eaf0398e690a6ddf05c4febc4a25466b40f255ef8dff8f847321"
+    },
+    {
+      "path": "backend-go/migrations/002_execution.sql",
+      "bytes": 7546,
+      "sha256": "bf7663adc3b5a75f43439c42c69e3eb5b2e6c011489f145249ffc13d9268b3c1"
+    },
+    {
+      "path": "backend-go/migrations/003_events.sql",
+      "bytes": 3873,
+      "sha256": "567b36745c055a0bc6cf857d4afb7914bad5f5648f59a6daec759f84dc8fd417"
+    },
+    {
+      "path": "backend-go/migrations/004_schedule_skips.sql",
+      "bytes": 155,
+      "sha256": "28c46226dfe920f8595447ea166ce05fd4ca1bcb3b1f5cef04097fe83afcd9a2"
+    },
+    {
+      "path": "backend-go/migrations/embed.go",
+      "bytes": 149,
+      "sha256": "f5db23b83bb6a67f8e732eaab21fb4b73da9a46cf509db62d3a3df7c622e227c"
+    },
+    {
+      "path": "backend-go/ocr/.dockerignore",
+      "bytes": 61,
+      "sha256": "700be33c54552cc1b0a71e8f847e06e909b98ff29e043b5b00443fb2f69b51f2"
+    },
+    {
+      "path": "backend-go/ocr/Dockerfile",
+      "bytes": 906,
+      "sha256": "a5f47cae2eaccf48b5bd766eb020a33e32dbb6a3ccc83de8028ea27f4f898972"
+    },
+    {
+      "path": "backend-go/ocr/requirements.txt",
+      "bytes": 48,
+      "sha256": "35710a457bb1b38c773f023d957c80350ea975f9d4df7e51aed3af67359c5c2e"
+    },
+    {
+      "path": "backend-go/ocr/server.py",
+      "bytes": 5643,
+      "sha256": "f3e646168717e4df3cf2d75032f9e138ef6848c4dc890b6081a28361091bdd89"
+    },
+    {
+      "path": "backend-go/ocr/solver.py",
+      "bytes": 8859,
+      "sha256": "348ef91382d743098342e81800027e416ea39c42f7b90780a860340fcc45adef"
+    },
+    {
+      "path": "backend-go/ocr/test_solver.py",
+      "bytes": 2612,
+      "sha256": "86962f6319a070fbf9ab1ec0c576bdfa57b3695a9f4434d51e65be86968981e2"
+    },
+    {
+      "path": "docs/app-bug-audit-1.1.2.md",
+      "bytes": 7447,
+      "sha256": "7c8d315974920d58d3f3aecd7b8449ea511dc1ff1595fc2c430901ab24ba1fe2"
+    },
+    {
+      "path": "docs/app-progress-1.1.1.md",
+      "bytes": 8238,
+      "sha256": "ba80476df2fe5701a60f4ed2a510cd0541c454763d044e93945d88bd938c39ee"
+    },
+    {
+      "path": "docs/app-progress-1.1.2.md",
+      "bytes": 5992,
+      "sha256": "b97325bd205f23d57afe16c0aca197fbfd6372adce11b8b1d288616a0c2a2f69"
+    },
+    {
+      "path": "docs/app-progress-1.1.3.md",
+      "bytes": 6196,
+      "sha256": "1cbbe3cde185bec023b348940abc9811d1a27f7a3b900ae1a59c9a5a74c4dfc0"
+    },
+    {
+      "path": "docs/app-progress-1.1.4.md",
+      "bytes": 7008,
+      "sha256": "0d4316f4e01800281a9ba0b1f4f0a396b920ec213922a029c5f5e687cc322a07"
+    },
+    {
+      "path": "docs/app-progress.md",
+      "bytes": 7317,
+      "sha256": "a27c178a2e2cb48ce633b017a7071c5e85f3eeb0e083ac9fc4c957e223253962"
+    },
+    {
+      "path": "docs/app/android-automatic-menu.png",
+      "bytes": 210329,
+      "sha256": "62460699108228b374f19928f669329ab67761e3c937cf0bd5de332f2f2cae30"
+    },
+    {
+      "path": "docs/app/android-automatic-settings.png",
+      "bytes": 291193,
+      "sha256": "c2de7369996c32ea1d715ff7e72bc531cd394d3e10497b3a4c9404f2f38472b4"
+    },
+    {
+      "path": "docs/app/android-cancel-pending.png",
+      "bytes": 270466,
+      "sha256": "cf64e70861f4041ad60c8e51888600f52f02b0dddb6047c7162c5420ebbaa908"
+    },
+    {
+      "path": "docs/app/android-cancel-recovered.png",
+      "bytes": 207196,
+      "sha256": "f37bb1e037653fee6548d85521d0dca4892dbbb216805bc2cd1da3cc79a2c66b"
+    },
+    {
+      "path": "docs/app/android-cancel-restart.png",
+      "bytes": 269972,
+      "sha256": "c12520f00fcc15f8f8542303f62687a27de2f1ca734f1756e244309a7656afb2"
+    },
+    {
+      "path": "docs/app/android-fallback-added.png",
+      "bytes": 224259,
+      "sha256": "046a828846193fa2e8b67e9be8ec2610a336ad7f670377af8b5d4e6d737e9f81"
+    },
+    {
+      "path": "docs/app/android-live-lockscreen-1.1.3.png",
+      "bytes": 1183446,
+      "sha256": "a03af7c150125f96cf3c1aa0e99eb9e98f04f0657de7b407ffd5fb178b3d3e61"
+    },
+    {
+      "path": "docs/app/android-live-notification-1.1.3.png",
+      "bytes": 138813,
+      "sha256": "8fdf27a5e1f25e0cb38fd041ba30f93dc0e4339081a2b7dba67fec686e7b8e29"
+    },
+    {
+      "path": "docs/app/android-live-validation-1.1.3.json",
+      "bytes": 817,
+      "sha256": "aadff1c78e81f921e30d14060805f4980aa75bd7e0c60347f6185dc157c6d149"
+    },
+    {
+      "path": "docs/app/android-manual-menu.png",
+      "bytes": 228545,
+      "sha256": "cc027d970793a7e3ea845064e39ad090bb733569797b0eb596578be908502171"
+    },
+    {
+      "path": "docs/app/android-new-home.png",
+      "bytes": 236498,
+      "sha256": "fa1ce8228937e1afbf61e35df26d8e8efe2518a1efe36306eac8df126d114654"
+    },
+    {
+      "path": "docs/app/android-new-me.png",
+      "bytes": 254835,
+      "sha256": "98dce789507f0156e15360d2e61bb0f06d9f411d8be01b050144c8b3d49dc41e"
+    },
+    {
+      "path": "docs/app/android-package-1.1.1.json",
+      "bytes": 3094,
+      "sha256": "7823e4426bb1d538a45983e97e126aee845adca315d846b354dc5c3668e35b17"
+    },
+    {
+      "path": "docs/app/android-package-1.1.2.json",
+      "bytes": 3291,
+      "sha256": "b9c3d3eb9bcfd47b1a8edf1c90a3a088caa1276c7c17b389b0fdd69f08665bc1"
+    },
+    {
+      "path": "docs/app/android-package-1.1.3.json",
+      "bytes": 3617,
+      "sha256": "1b6ba6b8dfd9f579e7e9bc2baef69788a2d4d67ee8b9529fbb080f18775bbb90"
+    },
+    {
+      "path": "docs/app/android-package-1.1.4.json",
+      "bytes": 5024,
+      "sha256": "406be0c1038efe970b637af6d7f7d4c608f5929d522923007bfc3d9dc862ebae"
+    },
+    {
+      "path": "docs/app/android-package-1.1.5.json",
+      "bytes": 5541,
+      "sha256": "effb2f8f718d857c2ebb7797607a040909459bc18902c34fe65a182503375980"
+    },
+    {
+      "path": "docs/app/android-package.json",
+      "bytes": 3617,
+      "sha256": "1b6ba6b8dfd9f579e7e9bc2baef69788a2d4d67ee8b9529fbb080f18775bbb90"
+    },
+    {
+      "path": "docs/app/android-recovery-validation-1.1.2.json",
+      "bytes": 1542,
+      "sha256": "219c8588908518591202392a122e8ec267d5df243e36470d5ed7ce7dc0ca0b4f"
+    },
+    {
+      "path": "docs/app/android-recovery-validation-1.1.3.json",
+      "bytes": 1398,
+      "sha256": "45d1d8aa5cb446978e3e1a787f0ddb3a9ed86de32dae70029f25c1c6baf2778c"
+    },
+    {
+      "path": "docs/app/android-recovery-validation-1.1.4.json",
+      "bytes": 1476,
+      "sha256": "642017a57aa3b76d0b4c795ba7a96862e320835d8c26d0c46f578b94cbbf5173"
+    },
+    {
+      "path": "docs/app/android-recovery-validation.json",
+      "bytes": 1398,
+      "sha256": "45d1d8aa5cb446978e3e1a787f0ddb3a9ed86de32dae70029f25c1c6baf2778c"
+    },
+    {
+      "path": "docs/app/android-release-account-1.1.4.png",
+      "bytes": 88788,
+      "sha256": "c950e9095cd20942bc480cf1903674c39b9ba7fcea584242d9b9435d38851fc1"
+    },
+    {
+      "path": "docs/app/android-release-account-1.1.5.png",
+      "bytes": 89646,
+      "sha256": "e9479fbb48d792e4390a93739d37d68c78baa5a19702932e202d28d279575504"
+    },
+    {
+      "path": "docs/app/android-release-automatic-1.1.3.png",
+      "bytes": 274463,
+      "sha256": "42ef9a48a9e97deddeb28ef09c40680013be46d63efe94cf48203c4b99b34086"
+    },
+    {
+      "path": "docs/app/android-release-automatic-1.1.4.png",
+      "bytes": 290235,
+      "sha256": "02acd16910e244ffa7fc5afb3b3518a98f7c6e8d91e27cd322b9e105e4ed8934"
+    },
+    {
+      "path": "docs/app/android-release-automatic-1.1.5.png",
+      "bytes": 291884,
+      "sha256": "8ae321365c624e5ea8686180dbe018ecc7ca8e19e94bd3c06f9e09cafec0ee40"
+    },
+    {
+      "path": "docs/app/android-release-fallback-added.png",
+      "bytes": 217459,
+      "sha256": "f88fe26130f0346733b29b91273345b2bad57b0025456621c481d1932a7684f3"
+    },
+    {
+      "path": "docs/app/android-release-home-1.1.3.png",
+      "bytes": 221128,
+      "sha256": "ce7a468823203cb01d40b13b5d7e7b80baf79cfcb4a1bfa6ca7436a56dc56bc5"
+    },
+    {
+      "path": "docs/app/android-release-home-1.1.4.png",
+      "bytes": 228062,
+      "sha256": "5c61be7927e8deda33ba09d431283ae3902894f9171bcdcb8d1584d8f0292745"
+    },
+    {
+      "path": "docs/app/android-release-home-1.1.5.png",
+      "bytes": 228529,
+      "sha256": "00ac1ef9b1d227656906d4f90a928297e1839f66422766af869486513775aac6"
+    },
+    {
+      "path": "docs/app/android-release-home.png",
+      "bytes": 226083,
+      "sha256": "2863b0b99e612ebeb984b4d6b24bd88725b9bf73e7beb48d9faf7354d1bb1e8f"
+    },
+    {
+      "path": "docs/app/android-release-login-1.1.4.png",
+      "bytes": 202576,
+      "sha256": "355d971d3a7faea436d00559f98563a8fee514fbf2f9202d973e361af09594ed"
+    },
+    {
+      "path": "docs/app/android-release-login-1.1.5.png",
+      "bytes": 203544,
+      "sha256": "18be7e3f04d997b86b302e93efad8e33756e6251aacaea49fcab44863a6c8bcf"
+    },
+    {
+      "path": "docs/app/android-release-manual-login-1.1.3.png",
+      "bytes": 219101,
+      "sha256": "fc50e76b69f2288af3788e08ff25a500ee1934a46c1c01350d78a49580084443"
+    },
+    {
+      "path": "docs/app/android-release-manual-login.png",
+      "bytes": 222970,
+      "sha256": "a7624772237154ae2ac4e91a906a0716373a9a540006e15f5117518d577d610b"
+    },
+    {
+      "path": "docs/app/android-release-my-1.1.3.png",
+      "bytes": 247244,
+      "sha256": "de2e491cfeaf7f9199a2e1a86d3b78851976c31dbb6e503bc500d2f89a9fefc6"
+    },
+    {
+      "path": "docs/app/android-release-my-1.1.4.png",
+      "bytes": 246367,
+      "sha256": "7b8ddc211484047c708d16bae67760812ecfbf2585e9a46dad73c076af0df2ea"
+    },
+    {
+      "path": "docs/app/android-release-my-1.1.5.png",
+      "bytes": 247567,
+      "sha256": "2a2b5e35d41df61730a4c354574e92264ed519b8dac6ff496e96e0b1c191ca66"
+    },
+    {
+      "path": "docs/app/android-release-server-1.1.3.png",
+      "bytes": 229224,
+      "sha256": "ebf0aa9584ccf776f387da00b06198d223b99b8e1034d73e4453194e6e537f03"
+    },
+    {
+      "path": "docs/app/android-release-server.png",
+      "bytes": 202300,
+      "sha256": "9a75eee4159d52e2f462c9e05e2d4055cf981ad72145634f2ce7b8ae39ffee94"
+    },
+    {
+      "path": "docs/app/android-release-validation-1.1.3.json",
+      "bytes": 1158,
+      "sha256": "ed67058fb874d346af0240a4136f138c394239a9cb20886673a59a384c0f218a"
+    },
+    {
+      "path": "docs/app/android-release-validation-1.1.4.json",
+      "bytes": 1735,
+      "sha256": "7b2027734967d37769913f2590e4ed49dccfcbc268187862d461b1230998c8ab"
+    },
+    {
+      "path": "docs/app/android-release-validation-1.1.5.json",
+      "bytes": 1735,
+      "sha256": "45132fb21ee5f51259b762d3deb2815a4a4aa39a2082c3a3259cb368c31539fc"
+    },
+    {
+      "path": "docs/app/android-seat-filters-1.1.4.png",
+      "bytes": 202721,
+      "sha256": "73cf39e6f704c6f5ce60faf16bc4c51a0164ed24970e1974b26e7c2960618f54"
+    },
+    {
+      "path": "docs/app/android-seat-filters.png",
+      "bytes": 202721,
+      "sha256": "73cf39e6f704c6f5ce60faf16bc4c51a0164ed24970e1974b26e7c2960618f54"
+    },
+    {
+      "path": "docs/app/auto-confirmation.png",
+      "bytes": 80205,
+      "sha256": "14cf08865b1b1e87a2eae2f0642d058c5e9b4f0b0a7887cb3c414b2f32f23a38"
+    },
+    {
+      "path": "docs/app/auto-reserved.png",
+      "bytes": 80510,
+      "sha256": "b80e77b0f768d712cb15099bf14ba5868a1fecee35bf6f313866d3450f1433d9"
+    },
+    {
+      "path": "docs/app/automatic-room-order.png",
+      "bytes": 81279,
+      "sha256": "b423888e4b5db401ab48e5255c0d89efe2150afea22582bdc7ab27ef897cfdac"
+    },
+    {
+      "path": "docs/app/automatic-server-required-1.1.4.png",
+      "bytes": 56313,
+      "sha256": "61ca7b66f3308700218680597d33ca3eacf45b93d305b35e14e7ed7fb647713b"
+    },
+    {
+      "path": "docs/app/automatic-server-required.png",
+      "bytes": 56313,
+      "sha256": "61ca7b66f3308700218680597d33ca3eacf45b93d305b35e14e7ed7fb647713b"
+    },
+    {
+      "path": "docs/app/automation.png",
+      "bytes": 88272,
+      "sha256": "25ce409ef3e7c8bbb2c2cac8564a935ae8786592a86275f4ae6e421c321c16e3"
+    },
+    {
+      "path": "docs/app/away.png",
+      "bytes": 84316,
+      "sha256": "f5fdb58ef44867b07e5564a011ba3a1e9af0d21a927a33374a1591fd3f9381b3"
+    },
+    {
+      "path": "docs/app/captcha.png",
+      "bytes": 139881,
+      "sha256": "76ca579f1a0309820e6b206238ab9bed8a122384a6c867cfbcf770f343522fdf"
+    },
+    {
+      "path": "docs/app/completed.png",
+      "bytes": 67199,
+      "sha256": "d41288efb62612e96f2d53375429e471202bd560df10c6327209a620155fb8a3"
+    },
+    {
+      "path": "docs/app/direct-away.png",
+      "bytes": 91290,
+      "sha256": "172b636000b3bfcc9f12cf6dac41cd4ee7a8ad0e760620b0e0094cb3259e4bd1"
+    },
+    {
+      "path": "docs/app/direct-cancel-pending.png",
+      "bytes": 74187,
+      "sha256": "6d823c957e169369b033c754a6aacb225d108c5cc7b6fd0bead028f7da957971"
+    },
+    {
+      "path": "docs/app/direct-captcha.png",
+      "bytes": 146037,
+      "sha256": "fb689edb414d643ac3075a82346a45aee5c2771a953d2f24e2b76a315d8f9775"
+    },
+    {
+      "path": "docs/app/direct-completed.png",
+      "bytes": 24319,
+      "sha256": "9906d499b1661a3c632296f36389623706bdad9587b3e15fe8c1f6f02ebb43b9"
+    },
+    {
+      "path": "docs/app/direct-home.png",
+      "bytes": 69797,
+      "sha256": "649ac7ad03ef082bd97d0a86c4cd3bd1508082e38a59ba7a92d9a9570cee28c7"
+    },
+    {
+      "path": "docs/app/direct-in-use.png",
+      "bytes": 85695,
+      "sha256": "9f86992ac82ad07eaad20080e898c67dabcde63c827ca6598b66c966128f2346"
+    },
+    {
+      "path": "docs/app/direct-login.png",
+      "bytes": 56442,
+      "sha256": "366cfa27ae9ef96c457d38fc88929c9eebcc92b803db569c61ff5ac1c51a734f"
+    },
+    {
+      "path": "docs/app/direct-preferences.png",
+      "bytes": 78264,
+      "sha256": "faee74e8dc124122109358d3f81448079046dd1470f99f414b8795f18f381eb3"
+    },
+    {
+      "path": "docs/app/direct-records.png",
+      "bytes": 88317,
+      "sha256": "be163ea3ee72b6482743d9087021dca3be3dec7adb4716135d45de63a0581c10"
+    },
+    {
+      "path": "docs/app/direct-reserved.png",
+      "bytes": 79968,
+      "sha256": "8b8576059f0e83277503b8a2e6e072028baee749120f791c1a38e05a3a1c9515"
+    },
+    {
+      "path": "docs/app/direct-room-order.png",
+      "bytes": 81269,
+      "sha256": "a4b287b636b3aec8c59474bf845d4b2d75fc44bf617f25afb1804ce692388b1a"
+    },
+    {
+      "path": "docs/app/direct-seat-map-1.1.4.png",
+      "bytes": 56299,
+      "sha256": "20b3c68b60be43f118bbb1314dfe48b3b5932b0fe51b58705406ae4c301b263e"
+    },
+    {
+      "path": "docs/app/direct-seat-map.png",
+      "bytes": 56299,
+      "sha256": "20b3c68b60be43f118bbb1314dfe48b3b5932b0fe51b58705406ae4c301b263e"
+    },
+    {
+      "path": "docs/app/direct-seat-multiroom-1.1.5.png",
+      "bytes": 98689,
+      "sha256": "5529d02b369f9ee3e8098513e1e71c99808315e9358cf4ec2306849a018e74f5"
+    },
+    {
+      "path": "docs/app/direct-seat-multiroom.png",
+      "bytes": 98689,
+      "sha256": "5529d02b369f9ee3e8098513e1e71c99808315e9358cf4ec2306849a018e74f5"
+    },
+    {
+      "path": "docs/app/direct-seat-options-1.1.4.png",
+      "bytes": 90248,
+      "sha256": "507c4f4a40cfb1bf7b38df10a1477141b7b8fa700d2e9edca114c71c7835e66e"
+    },
+    {
+      "path": "docs/app/direct-seat-options-1.1.5.png",
+      "bytes": 90248,
+      "sha256": "507c4f4a40cfb1bf7b38df10a1477141b7b8fa700d2e9edca114c71c7835e66e"
+    },
+    {
+      "path": "docs/app/direct-seat-options.png",
+      "bytes": 90248,
+      "sha256": "507c4f4a40cfb1bf7b38df10a1477141b7b8fa700d2e9edca114c71c7835e66e"
+    },
+    {
+      "path": "docs/app/home-light.png",
+      "bytes": 69848,
+      "sha256": "af1fc017ea503889446a3b0569fb4c4267f9afb039b4b41389fb550cf7b62e72"
+    },
+    {
+      "path": "docs/app/in-use.png",
+      "bytes": 79149,
+      "sha256": "a1f5344428143fc3917e438fd82e38ca28afbab58460b6b2a4e37815aad59fac"
+    },
+    {
+      "path": "docs/app/logged-out.png",
+      "bytes": 80651,
+      "sha256": "f70ff41b62a49d46ca771693f530261075681eebbee14f721a7c2cc3ddf8a6bc"
+    },
+    {
+      "path": "docs/app/login.png",
+      "bytes": 80566,
+      "sha256": "7bf3c62e1d30efea6f34b47d22b468555390e77a2a2b1bcabde1a84c35ac2627"
+    },
+    {
+      "path": "docs/app/me-dark.png",
+      "bytes": 64532,
+      "sha256": "2b3db2451f5de4599716a85793bbdb919bb16fc148ca305eb7dc2ddbaa97519b"
+    },
+    {
+      "path": "docs/app/me-light.png",
+      "bytes": 87369,
+      "sha256": "ac9a16ebc7203a6859499dcce4a01c05853df334ba6f28974474dd9c8289cdcc"
+    },
+    {
+      "path": "docs/app/mock-protocol-validation-1.1.3.json",
+      "bytes": 1677,
+      "sha256": "2e16c4df05f87ac0c578c5fe90a2ba86b27742c2e36cbec22f4d863e456b2e21"
+    },
+    {
+      "path": "docs/app/mock-protocol-validation-1.1.4.json",
+      "bytes": 1731,
+      "sha256": "051653215a0290a24cfddf941e45397eae2ad7c5c17f34017da99de0e349009d"
+    },
+    {
+      "path": "docs/app/mock-protocol-validation-1.1.5.json",
+      "bytes": 1843,
+      "sha256": "91ccd519cb6c542b0ca4971d8d196c15f9d8f67630d08cebb999e49a973a0d7f"
+    },
+    {
+      "path": "docs/app/native-direct-validation-1.1.2.json",
+      "bytes": 1692,
+      "sha256": "a148c98a5e052c1eaea14b5951e91e0d4ad71656e078410c243feb230325103b"
+    },
+    {
+      "path": "docs/app/native-direct-validation-1.1.3.json",
+      "bytes": 1621,
+      "sha256": "d358f0d07bf40427dd46c300d94cb8d72c2643a8ff208a9ddc8721bab5f0eb83"
+    },
+    {
+      "path": "docs/app/native-direct-validation-1.1.4.json",
+      "bytes": 1608,
+      "sha256": "9feacd1c4d9316e96e3fba683c0b5a8b2ae6a3790a22bd096b345cf0dab96fc0"
+    },
+    {
+      "path": "docs/app/native-direct-validation-1.1.5.json",
+      "bytes": 1908,
+      "sha256": "4f16e5f6dac0eccce9a14b76a319f2777c7adf5fc43fcc40a77a932088814b91"
+    },
+    {
+      "path": "docs/app/native-direct-validation.json",
+      "bytes": 1621,
+      "sha256": "d358f0d07bf40427dd46c300d94cb8d72c2643a8ff208a9ddc8721bab5f0eb83"
+    },
+    {
+      "path": "docs/app/native-validation-1.1.2.json",
+      "bytes": 1209,
+      "sha256": "74919c750c32b33bc18c217e8cb7ca6e0e6c90d95771b7edeeaa66a4555283b9"
+    },
+    {
+      "path": "docs/app/native-validation-1.1.3.json",
+      "bytes": 1109,
+      "sha256": "b1981d28a12b0aa6f6aea9d1c015fe2064f66a9cc0c72cae8b26141c48b38134"
+    },
+    {
+      "path": "docs/app/native-validation-1.1.4.json",
+      "bytes": 899,
+      "sha256": "2f2f9468fc105ab0fc0872182dce2da502ff30bc2a432d7c3f170d4e836b02d7"
+    },
+    {
+      "path": "docs/app/native-validation.json",
+      "bytes": 1109,
+      "sha256": "b1981d28a12b0aa6f6aea9d1c015fe2064f66a9cc0c72cae8b26141c48b38134"
+    },
+    {
+      "path": "docs/app/preferences.png",
+      "bytes": 73184,
+      "sha256": "640d4205419951f5490ec6c53b726ff2da04a86ddaf22e8c31b0a83b402227c7"
+    },
+    {
+      "path": "docs/app/real-school-validation.json",
+      "bytes": 1342,
+      "sha256": "17177ae9a4e42a4b3189d310f2cc828587f6303660877eb1610297ce310a39c9"
+    },
+    {
+      "path": "docs/app/records.png",
+      "bytes": 93722,
+      "sha256": "83cdab3cd8315619790bd0e3b4b5c3f48d34830d4d0568e33c00fd5b78de6934"
+    },
+    {
+      "path": "docs/app/reserved.png",
+      "bytes": 80445,
+      "sha256": "f51220e74e092cfb9cc2bb6f90074539209644a1a5403cc2146dab2650b5b3b7"
+    },
+    {
+      "path": "docs/app/seat-map.png",
+      "bytes": 63094,
+      "sha256": "f37f0428de89867c10ee360739e8aafb4e0a2f36d4e034528ffcdddb37eb1837"
+    },
+    {
+      "path": "docs/app/task-succeeded.png",
+      "bytes": 98479,
+      "sha256": "1b797336ccd5fd26997374f04c9e89566ced615ee5cae6f991d5a9a29457c6cc"
+    },
+    {
+      "path": "docs/app/usb-device-validation.json",
+      "bytes": 593,
+      "sha256": "061eddc517a54b805e9f0732689a2a49d2192a9dedb0fcb0e1c0043796168ca8"
+    },
+    {
+      "path": "docs/deployment-plan.md",
+      "bytes": 8152,
+      "sha256": "9464a7fbff9b114bcb1bed570fe75321a189e0d5aaad38246706ff6cc7b15dee"
+    },
+    {
+      "path": "docs/deployment-report.md",
+      "bytes": 7989,
+      "sha256": "fb34b0f009e289a8eaf8956376370677bd13f0a040164e6692cba870c6d68619"
+    },
+    {
+      "path": "docs/deployment/20261113-public-final.json",
+      "bytes": 1484,
+      "sha256": "4401b745194b75a7d0a60e2fb0b2c5228d92e8174aaf7c3f5b1dae63a9cc01b7"
+    },
+    {
+      "path": "docs/deployment/20261113-public.json",
+      "bytes": 6174,
+      "sha256": "7b2a3692e6ec2cf8b3dadd8d7959ef8c416fffd85c613d204f0ae99103972bd9"
+    },
+    {
+      "path": "docs/deployment/20261113-runtime-sha256.txt",
+      "bytes": 1471,
+      "sha256": "37a6aab2ae2480b45f723f9fe356945b8a068016b58871454e44b492a339544a"
+    },
+    {
+      "path": "docs/project-archive.md",
+      "bytes": 2950,
+      "sha256": "f3a5a94c7b09ba059740fcd5cea4755d064b47f8f5f84f29e6088ee6eb1526c1"
+    }
+  ]
+}

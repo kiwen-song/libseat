@@ -1,0 +1,58 @@
+[
+  {
+    "method": "GET",
+    "path": "/",
+    "final_url": "https://libseat.leafzen.xyz/health/live",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "cache_control": "no-store",
+    "edge_cache": "MISS",
+    "json": true,
+    "request_id_matches": true,
+    "error_code": null,
+    "ok": true
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/me",
+    "final_url": "https://libseat.leafzen.xyz/api/v1/me",
+    "status": 401,
+    "content_type": "application/json; charset=utf-8",
+    "cache_control": "no-store",
+    "edge_cache": "MISS",
+    "json": true,
+    "request_id_matches": true,
+    "error_code": "APP_SESSION_EXPIRED",
+    "ok": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/events/tickets",
+    "final_url": "https://libseat.leafzen.xyz/api/v1/events/tickets",
+    "status": 401,
+    "content_type": "application/json; charset=utf-8",
+    "cache_control": "no-store",
+    "edge_cache": "MISS",
+    "json": true,
+    "request_id_matches": true,
+    "error_code": "APP_SESSION_EXPIRED",
+    "ok": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/capabilities",
+    "final_url": "https://libseat.leafzen.xyz/api/v1/capabilities",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "cache_control": "no-store",
+    "edge_cache": "MISS",
+    "json": true,
+    "request_id_matches": true,
+    "error_code": null,
+    "ok": true,
+    "verification_modes": [
+      "manual",
+      "auto"
+    ]
+  }
+]

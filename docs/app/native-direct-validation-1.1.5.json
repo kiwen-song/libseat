@@ -1,0 +1,43 @@
+{
+  "checks": [
+    "manual default without server address",
+    "Android toolbar arrow returns to the parent page",
+    "direct school login and isolated secure token",
+    "room picker back restores the unsaved room order",
+    "home adds and commits a fallback room through the actual picker",
+    "native HTTP school booking with three ordered JPG clicks",
+    "direct check-in",
+    "direct leave and return deadline",
+    "direct return",
+    "direct stop",
+    "adding a temporary room shows seats from every selected room when school results omit building IDs",
+    "temporary room filter ranks the longest continuous windows without overwriting preferences",
+    "time-filtered seat map keeps a seat available before its later reservation",
+    "a free seat can be tapped and added to manual preferences",
+    "manual preference controls save seat, room and duration locally",
+    "choosing a seat books its exact three-and-a-half-hour continuous window",
+    "direct cancellation",
+    "booking is usable immediately after cancellation",
+    "lost cancellation response exposes a visible query button",
+    "query recovers cancellation from real history aliases without another write",
+    "compact school history locations and visible local operation log",
+    "recreated client reads school token and local preferences",
+    "automatic service opens from My above live settings",
+    "automatic secondary page returns to the ordinary App with the manual session intact",
+    "manual logout clears its secure token"
+  ],
+  "school": "standalone local mock, Go API stopped",
+  "service": "manual direct",
+  "server_address": "",
+  "date": "2026-11-13",
+  "app_version": "1.1.5+7",
+  "checks_count": 25,
+  "school_search_building_id_present": false,
+  "temporary_room_ids_tested": [
+    "29",
+    "30",
+    "11"
+  ],
+  "all_selected_rooms_have_seat_results": true,
+  "real_school_requests": false
+}

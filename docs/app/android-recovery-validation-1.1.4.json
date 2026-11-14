@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-13",
+  "school": "local mock only",
+  "renderer": "Skia",
+  "normal_entrypoint": "lib/main.dart",
+  "android_process_restart_tested": true,
+  "checks": [
+    "manual home has no prominent service selector",
+    "normal-entry Android App logs in directly to the mock school",
+    "Android system back restores the fallback room editor after adding a room",
+    "normal-entry Android taps add and commit a fallback room on home",
+    "dropped cancellation response leaves a visible query action",
+    "actual Android force-stop and cold restart recover the pending cancellation",
+    "manual query after restart remains pending during a history outage without repeating cancellation",
+    "query confirms alias-only school history without another cancellation request",
+    "booking controls work after recovered cancellation",
+    "normal entry opens room and start-time filters and returns to manual booking",
+    "My page places automatic reservations above live notification settings",
+    "Android system back and Material toolbar arrow agree on parent navigation",
+    "Android system back restores the manual account profile after automatic reservations",
+    "My automatic reservation submenu preserves the manual login when returning",
+    "normal-entry recovery flow has no App runtime exception markers"
+  ],
+  "checks_count": 15,
+  "cancellation_requests_for_restarted_operation": 1,
+  "real_school_requests": false,
+  "real_cancellations": 0
+}

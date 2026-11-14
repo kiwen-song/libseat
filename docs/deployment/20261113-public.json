@@ -1,0 +1,236 @@
+[
+  {
+    "path": "/health/live",
+    "status": 200,
+    "seconds": 0.674,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+      "EO-Cache-Status": "MISS",
+      "X-Request-ID": "deploy-fac6f2dfbc2c4e83a3a216b801982f76",
+      "Server": "nginx"
+    },
+    "request_id_matches": true,
+    "ok": true,
+    "data": {
+      "status": "alive"
+    },
+    "error_code": null
+  },
+  {
+    "path": "/api/v1/capabilities",
+    "status": 200,
+    "seconds": 0.48,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+      "EO-Cache-Status": "MISS",
+      "X-Request-ID": "deploy-c1eca605282d4d148e4be15078dabc74",
+      "Server": "nginx"
+    },
+    "request_id_matches": true,
+    "data": {
+      "api_version": "v1",
+      "event_types": [
+        "task.created",
+        "task.started",
+        "task.updated",
+        "task.paused",
+        "task.resumed",
+        "task.pause_requested",
+        "task.cancel_requested",
+        "task.retry_scheduled",
+        "task.succeeded",
+        "task.failed",
+        "task.cancelled",
+        "task.expired",
+        "booking.created",
+        "booking.challenge_required",
+        "booking.answer_received",
+        "booking.confirming",
+        "booking.result_uncertain",
+        "booking.succeeded",
+        "booking.failed",
+        "booking.expired",
+        "booking.cancelled",
+        "reservation.updated",
+        "reservation.operation_created",
+        "reservation.operation_confirming",
+        "reservation.operation_uncertain",
+        "reservation.operation_succeeded",
+        "reservation.operation_failed",
+        "provider.session_refreshed",
+        "provider.session_expired",
+        "provider.credentials_removed",
+        "provider.account_removed",
+        "user.updated",
+        "preferences.updated",
+        "schedule.created",
+        "schedule.updated",
+        "schedule.deleted",
+        "schedule.skipped",
+        "device.updated"
+      ],
+      "limits": {
+        "max_captcha_count": 3,
+        "max_duration_minutes": 360,
+        "max_page_size": 100,
+        "max_targets": 20,
+        "max_task_window_seconds": 600,
+        "min_duration_minutes": 60
+      },
+      "notifications": {
+        "in_app": true,
+        "native_push": false,
+        "sse": true
+      },
+      "verification_modes": [
+        "manual",
+        "auto"
+      ]
+    }
+  },
+  {
+    "path": "/api/v1/capabilities",
+    "status": 200,
+    "seconds": 0.299,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+      "EO-Cache-Status": "MISS",
+      "X-Request-ID": "deploy-92e41c5c7df24af48d9328f8dcb0272a",
+      "Server": "nginx"
+    },
+    "request_id_matches": true,
+    "data": {
+      "api_version": "v1",
+      "event_types": [
+        "task.created",
+        "task.started",
+        "task.updated",
+        "task.paused",
+        "task.resumed",
+        "task.pause_requested",
+        "task.cancel_requested",
+        "task.retry_scheduled",
+        "task.succeeded",
+        "task.failed",
+        "task.cancelled",
+        "task.expired",
+        "booking.created",
+        "booking.challenge_required",
+        "booking.answer_received",
+        "booking.confirming",
+        "booking.result_uncertain",
+        "booking.succeeded",
+        "booking.failed",
+        "booking.expired",
+        "booking.cancelled",
+        "reservation.updated",
+        "reservation.operation_created",
+        "reservation.operation_confirming",
+        "reservation.operation_uncertain",
+        "reservation.operation_succeeded",
+        "reservation.operation_failed",
+        "provider.session_refreshed",
+        "provider.session_expired",
+        "provider.credentials_removed",
+        "provider.account_removed",
+        "user.updated",
+        "preferences.updated",
+        "schedule.created",
+        "schedule.updated",
+        "schedule.deleted",
+        "schedule.skipped",
+        "device.updated"
+      ],
+      "limits": {
+        "max_captcha_count": 3,
+        "max_duration_minutes": 360,
+        "max_page_size": 100,
+        "max_targets": 20,
+        "max_task_window_seconds": 600,
+        "min_duration_minutes": 60
+      },
+      "notifications": {
+        "in_app": true,
+        "native_push": false,
+        "sse": true
+      },
+      "verification_modes": [
+        "manual",
+        "auto"
+      ]
+    }
+  },
+  {
+    "path": "/api/v1/me",
+    "status": 401,
+    "seconds": 0.317,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+      "EO-Cache-Status": "MISS",
+      "X-Request-ID": "deploy-a500a2bb15734b30a82492ae93b954c6",
+      "Server": "nginx"
+    },
+    "request_id_matches": true,
+    "ok": false,
+    "data": null,
+    "error_code": "UNAUTHENTICATED"
+  },
+  {
+    "path": "/api/v1/tasks",
+    "status": 401,
+    "seconds": 0.285,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+      "EO-Cache-Status": "MISS",
+      "X-Request-ID": "deploy-6cbfce5c86d240c9a283b20dce3928f6",
+      "Server": "nginx"
+    },
+    "request_id_matches": true,
+    "ok": false,
+    "data": null,
+    "error_code": "UNAUTHENTICATED"
+  },
+  {
+    "path": "/api/v1/events",
+    "status": 401,
+    "seconds": 0.427,
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+      "EO-Cache-Status": "MISS",
+      "X-Request-ID": "deploy-308089a620104d269641701ad090ecbe",
+      "Server": "nginx"
+    },
+    "request_id_matches": true,
+    "ok": false,
+    "data": null,
+    "error_code": "UNAUTHENTICATED"
+  },
+  {
+    "path": "/health/ready",
+    "status": 403,
+    "seconds": 0.211,
+    "headers": {
+      "Content-Type": "text/html",
+      "EO-Cache-Status": "MISS",
+      "Server": "nginx"
+    },
+    "request_id_matches": null
+  },
+  {
+    "path": "/metrics",
+    "status": 403,
+    "seconds": 0.235,
+    "headers": {
+      "Content-Type": "text/html",
+      "EO-Cache-Status": "MISS",
+      "Server": "nginx"
+    },
+    "request_id_matches": null
+  }
+]

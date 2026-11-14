@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-07",
+  "app_version": "1.1.1+3",
+  "build_mode": "release",
+  "normal_entrypoint": "lib/main.dart",
+  "device": "Android 16 / API 36 emulator",
+  "renderer": "Skia",
+  "service": "manual, direct phone-to-school HTTP",
+  "school": "http://libseat.lnu.edu.cn",
+  "checks": [
+    "真实学校图形验证码登录成功",
+    "学校日期、房间和合法预约时间查询成功",
+    "按序点选预约验证码并完成真实预约",
+    "学校当前预约确认成功，App 显示已预约",
+    "真实取消成功后立即解除操作锁",
+    "取消后重新生成预约计划、获取并打开预约验证码",
+    "关闭第二次验证码，没有提交第二条预约"
+  ],
+  "checks_count": 7,
+  "booking_passed": true,
+  "cancellation_passed": true,
+  "booking_after_cancellation_passed": true,
+  "second_booking_submitted": false,
+  "real_cancellations_this_test": 1,
+  "known_cancellations_today": 2,
+  "daily_cancellation_limit": 3,
+  "remaining_cancellations_today": 1,
+  "history_shape_observed": {
+    "date": "2026-11-7",
+    "stat": "CANCEL",
+    "loc": "崇山校区图书馆3层三楼理科书库117号"
+  },
+  "record_parser_followup": "实际位置样本已纳入 Dart / Go 回归测试，修复后的记录页通过模拟器验收；未再提交真实取消",
+  "root_data_modified": false
+}

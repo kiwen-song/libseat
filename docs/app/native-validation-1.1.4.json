@@ -1,0 +1,26 @@
+{
+  "checks": [
+    "native first frame",
+    "manual login and credential consent",
+    "logging in on the scheduling page loads settings and enables saving",
+    "weekly schedule is created and disabled using the native form",
+    "automatic home adds and saves a fallback room",
+    "manual ordered click captcha and booking",
+    "check in",
+    "leave and return deadline",
+    "return to seat",
+    "end study",
+    "seat map and saved preferences",
+    "automatic captcha with explicit arrangement confirmation",
+    "cancel reservation",
+    "secure token storage and app restart",
+    "disabled weekly schedule survives client recreation",
+    "unattended server task and foreground reconciliation",
+    "history and persistent event log",
+    "logout and local session cleanup"
+  ],
+  "school": "local mock only",
+  "date": "2026-11-13",
+  "app_version": "1.1.4+6",
+  "checks_count": 18
+}

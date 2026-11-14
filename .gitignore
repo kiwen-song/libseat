@@ -1,4 +1,5 @@
-# Runtime configuration and credentials. Only empty examples are published.
+# Local account data, credentials and machine-specific settings.
+data/
 .env
 .env.*
 *.env
@@ -12,35 +13,25 @@
 *.pfx
 *.jks
 *.keystore
-
-# Local data, binaries, environments, and backups.
-/var/
-/data/
-/bin/
-/build/
-/dist/
-/.venv/
-__pycache__/
-.pytest_cache/
+**/key.properties
 *.db
 *.db-shm
 *.db-wal
 *.sqlite
 *.sqlite3
-*.log
+.claude/settings.local.json
+
+# Dependency caches and reproducible build outputs.
+**/node_modules/
+**/__pycache__/
 *.pyc
-*.bak
-*.backup
-*.tar
-*.tar.gz
-*.tgz
-*.zip
-
-# Per-instance Nginx configuration; deploy/nginx.conf is the public template.
-/deploy/nginx.*.conf
-
-# Editor and OS files.
-.idea/
-.vscode/
-.DS_Store
-Thumbs.db
+*.log
+*:Zone.Identifier
+archive/legacy/_recon/
+backend-go/bin/
+backend-go/var/
+backend-go/.venv/
+backend-go/.env
+app/build/
+app/.dart_tool/
+app/android/.gradle/

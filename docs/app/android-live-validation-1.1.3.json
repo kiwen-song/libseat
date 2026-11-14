@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-13",
+  "version": "1.1.3+5",
+  "platform": "Android 16 / API 36 emulator",
+  "renderer": "Skia",
+  "fixture": "tool/live_demo.dart: reserved_persistent, synthetic timeline only",
+  "checks": [
+    "Native notification contains seat 64 and the room",
+    "Native notification contains the complete start/end range",
+    "Notification visibility is PUBLIC on the lock screen",
+    "Android promoted ongoing notification is requested",
+    "Notification remains after the App process is killed in the background"
+  ],
+  "checks_count": 5,
+  "start_time": "00:26",
+  "end_time": "02:26",
+  "native_promotion_requested": true,
+  "native_promotion_granted": false,
+  "app_process_alive_after_kill": false,
+  "real_school_requests": false,
+  "vendor_devices_tested": false,
+  "no_accounts_used": true
+}

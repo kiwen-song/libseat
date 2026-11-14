@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 与 public/icon.svg 相同的蓝色渐变（#3A9BFF → #0068DE）。 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient android:angle="270" android:startColor="#3A9BFF" android:endColor="#0068DE" android:type="linear"/>
+</shape>

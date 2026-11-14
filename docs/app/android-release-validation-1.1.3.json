@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-13",
+  "version": "1.1.3+5",
+  "platform": "Android 16 / API 36 emulator",
+  "renderer": "Skia",
+  "entrypoint": "lib/main.dart",
+  "artifact": "app/releases/zuoyue-1.1.3.apk",
+  "checks": [
+    "Release installs and cold-starts into the manual home",
+    "Home has refresh and reservation cards with no automatic reservation entry",
+    "My page places automatic reservations above live notifications",
+    "Automatic page has weekdays and start/end times without an execution-time or next-day field",
+    "Release starts with an empty saved server address",
+    "Explicit service return brings the user back to manual reservations",
+    "Manual login has three empty fields and device password storage",
+    "Release UI flow has no App runtime exception markers"
+  ],
+  "checks_count": 8,
+  "cold_start_output": "Starting: Intent { cmp=com.zuoyue.app/com.zuoyue.zuoyue.MainActivity (has extras) }\nStatus: ok\nLaunchState: COLD\nActivity: com.zuoyue.app/com.zuoyue.zuoyue.MainActivity\nTotalTime: 1326\nWaitTime: 1327\nComplete",
+  "credentials_entered": false,
+  "real_school_requests": false,
+  "app_runtime_exception_markers": []
+}
