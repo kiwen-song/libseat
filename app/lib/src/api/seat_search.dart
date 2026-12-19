@@ -143,6 +143,24 @@ class SeatSearch {
       final windows = <int, Set<String>>{
         begin + minimum: candidates.map((s) => s['id'].toString()).toSet(),
       };
+      var dirty = false;
+      var pendingCount = 0;
+      var lastEmit = DateTime.now();
+      void flushProgress({bool force = false}) {
+        if (!dirty) return;
+        final elapsed = DateTime.now().difference(lastEmit);
+        if (!force &&
+            pendingCount < 10 &&
+            elapsed < const Duration(milliseconds: 150)) {
+          return;
+        }
+        results.sort(SeatOption.compare);
+        onProgress(List.unmodifiable(results));
+        dirty = false;
+        pendingCount = 0;
+        lastEmit = DateTime.now();
+      }
+
       for (final seat in candidates) {
         _check();
         final id = seat['id'].toString();
@@ -188,11 +206,13 @@ class SeatSearch {
               priority: priority,
             ),
           );
-          results.sort(SeatOption.compare);
-          onProgress(List.unmodifiable(results));
+          dirty = true;
+          pendingCount++;
+          flushProgress();
           break;
         }
       }
+      flushProgress(force: true);
     }
     _check();
     return List.unmodifiable(results);

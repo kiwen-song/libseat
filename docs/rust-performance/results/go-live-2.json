@@ -1,0 +1,15 @@
+{
+  "path": "/health/live",
+  "connections": 16,
+  "seconds": 5.005,
+  "successes": 23054,
+  "errors": {},
+  "rps": 4606.49,
+  "p50_ms": 2.7173510752618313,
+  "p95_ms": 7.31133297085762,
+  "p99_ms": 21.642070030793548,
+  "cpu_seconds": 4.83,
+  "cpu_us_per_request": 209.508,
+  "rss_mib": 29.676,
+  "client_cpu_seconds": 4.1611
+}

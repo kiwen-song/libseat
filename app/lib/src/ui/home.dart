@@ -62,11 +62,19 @@ String _kind(Reservation r) => switch (r.status) {
 }
 
 String homeStateKey(AppState app) {
-  if (app.loggedIn &&
-      app.overview == null &&
-      pickTickets(app).main == null &&
-      app.loadError.isEmpty &&
-      !app.schoolExpired) {
+  if ((app.loggedIn &&
+          app.overview == null &&
+          app.loadError.isEmpty &&
+          !app.schoolExpired) &&
+      pickTickets(app).main == null) {
+    return 'loading';
+  }
+  if (app.isManual &&
+      !app.loggedIn &&
+      app.serverApi.hasSession &&
+      app.automaticLoading &&
+      app.automaticError.isEmpty &&
+      pickTickets(app).main == null) {
     return 'loading';
   }
   if (app.pending != null &&
@@ -214,7 +222,31 @@ class HomePage extends StatelessWidget {
         ),
       ),
     if (_runningTask(app) != null)
-      Cell(child: ZBanner(_runningTask(app)!, info: true)),
+      Cell(
+        child: ZBanner(
+          _runningTask(app)!,
+          info: true,
+          action: app.isManual ? '查看' : null,
+          onAction: app.isManual ? app.openAutomationFromHome : null,
+        ),
+      )
+    else if (_scheduledTask(app) != null)
+      Cell(
+        child: ZBanner(
+          _scheduledTask(app)!,
+          info: true,
+          action: '查看',
+          onAction: app.openAutomationFromHome,
+        ),
+      )
+    else if (_failedTodayTask(app) != null)
+      Cell(
+        child: ZBanner(
+          _failedTodayTask(app)!,
+          action: '查看',
+          onAction: app.openAutomationFromHome,
+        ),
+      ),
   ];
 
   String? _runningTask(AppState app) {
@@ -231,6 +263,49 @@ class HomePage extends StatelessWidget {
         return t.status == 'reconciling' || t.status == 'submitting'
             ? '定时预约正在向学校确认结果。'
             : '定时预约正在进行。';
+      }
+    }
+    return null;
+  }
+
+  String? _scheduledTask(AppState app) {
+    if (pickTickets(app).main != null && !pickTickets(app).main!.ended) {
+      return null;
+    }
+    final sched = app.savedAutomaticSchedule;
+    if (app.isManual &&
+        app.serverApi.hasSession &&
+        sched != null &&
+        sched.enabled &&
+        !sched.deleted &&
+        sched.nextRunAt != null) {
+      final at = sched.nextRunAt!.toLocal();
+      final clock =
+          '${at.hour.toString().padLeft(2, '0')}:${at.minute.toString().padLeft(2, '0')}';
+      return '已排期：${fmtMD(ymd(at))} $clock 自动预约 · ${sched.startTime}–${sched.endTime}';
+    }
+    for (final t in app.homeTasks) {
+      if (t.status == 'scheduled' && t.runAt != null) {
+        final at = t.runAt!.toLocal();
+        final clock =
+            '${at.hour.toString().padLeft(2, '0')}:${at.minute.toString().padLeft(2, '0')}';
+        return '已排期：${fmtMD(ymd(at))} $clock 自动预约 · ${hm(t.startTime)}';
+      }
+    }
+    return null;
+  }
+
+  String? _failedTodayTask(AppState app) {
+    final activeToday = app.homeReservations.any(
+      (r) => r.date == app.today && !r.ended,
+    );
+    if (activeToday) return null;
+    for (final t in app.homeTasks) {
+      if ((t.status == 'failed' || t.status == 'expired') &&
+          t.bookingDate == app.today) {
+        final reason = t.lastError?.message;
+        final label = t.status == 'expired' ? '今日自动预约窗口已结束' : '今日自动预约未完成';
+        return reason != null && reason.isNotEmpty ? '$label：$reason' : label;
       }
     }
     return null;
@@ -657,7 +732,9 @@ List<Cell> ticketBlocks(
         r: r,
         chip: chip,
         orb: orb,
-        hint: hint,
+        hint: hint.isNotEmpty
+            ? hint
+            : (app.isServerReservation(r) ? '来自自动预约' : ''),
         more: more,
         floor: floor,
         live: live,

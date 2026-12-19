@@ -1,6 +1,7 @@
 // HTTP 客户端：统一信封、错误码、App 会话 refresh 串行化、幂等键、SSE 事件流。
 // 契约见 backend-go/docs/app-integration.md 与 api.md。
 import 'dart:async';
+import 'dart:collection';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
@@ -528,7 +529,7 @@ class EventStream {
   http.Client? _client;
   bool _running = false;
   int _generation = 0;
-  final _seen = <String>[];
+  final _seen = LinkedHashSet<String>();
 
   bool get running => _running;
 
@@ -621,9 +622,8 @@ class EventStream {
       onLastId?.call('');
     }
     if (type != 'events.reset_required' && id != null && id.isNotEmpty) {
-      if (_seen.contains(id)) return;
-      _seen.add(id);
-      if (_seen.length > 200) _seen.removeAt(0);
+      if (!_seen.add(id)) return;
+      if (_seen.length > 200) _seen.remove(_seen.first);
       lastEventId = id;
       onLastId?.call(id);
     }

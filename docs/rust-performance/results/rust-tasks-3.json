@@ -1,0 +1,15 @@
+{
+  "path": "/api/v1/tasks?limit=20",
+  "connections": 16,
+  "seconds": 5.018,
+  "successes": 6579,
+  "errors": {},
+  "rps": 1311.21,
+  "p50_ms": 11.793832061812282,
+  "p95_ms": 21.463813027366996,
+  "p99_ms": 26.01794619113207,
+  "cpu_seconds": 4.34,
+  "cpu_us_per_request": 659.675,
+  "rss_mib": 24.891,
+  "client_cpu_seconds": 2.6833
+}

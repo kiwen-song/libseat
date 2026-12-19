@@ -1,0 +1,30 @@
+[package]
+name = "libseat-ocr"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.92"
+publish = false
+
+[[bin]]
+name = "libseat-ocr"
+path = "src/main.rs"
+
+[dependencies]
+axum = "0.8"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "signal", "sync", "time"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+subtle = "2"
+# Note: ort downloads prebuilt ONNX Runtime binaries on x86_64-unknown-linux-gnu
+# and x86_64-pc-windows-msvc. Required because ddddocr's common_old.onnx uses
+# DynamicQuantizeLSTM, which pure-Rust tract-onnx does not implement.
+ort = { version = "2.0.0-rc.15", default-features = false, features = ["std", "download-binaries", "tls-rustls", "copy-dylibs", "api-27"] }
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"

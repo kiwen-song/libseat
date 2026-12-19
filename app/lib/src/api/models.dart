@@ -618,6 +618,7 @@ class Overview {
     required this.dates,
     required this.tasks,
     required this.events,
+    this.j = const {},
   });
   final String date;
   final List<Reservation> current, future;
@@ -625,6 +626,7 @@ class Overview {
   final List<String> dates;
   final List<Task> tasks;
   final List<AppEvent> events;
+  final Json j;
 
   List<Reservation> get all => [...current, ...future];
 
@@ -636,6 +638,7 @@ class Overview {
     dates: _ls(j['available_dates']),
     tasks: _lm(j['tasks']).map(Task.new).toList(),
     events: _lm(j['recent_events']).map(AppEvent.new).toList(),
+    j: j,
   );
 }
 

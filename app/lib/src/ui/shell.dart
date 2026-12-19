@@ -76,8 +76,9 @@ class Dock extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.tok;
-    return Glass(
-      radius: 999,
+    return RepaintBoundary(
+      child: Glass(
+        radius: 999,
       child: Padding(
         padding: const EdgeInsets.all(4),
         child: SizedBox(
@@ -144,6 +145,7 @@ class Dock extends StatelessWidget {
             ],
           ),
         ),
+      ),
       ),
     );
   }

@@ -32,6 +32,12 @@ backend-go/bin/
 backend-go/var/
 backend-go/.venv/
 backend-go/.env
+backend-rust/target/
+backend-rust/ocr-rust/target/
+backend-rust/ocr-rust/models/*.onnx
+backend-rust/artifacts/
 app/build/
+app/android/build/
+app/releases/*.apk
 app/.dart_tool/
 app/android/.gradle/

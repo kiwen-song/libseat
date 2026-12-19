@@ -192,7 +192,7 @@ class AppState extends ChangeNotifier {
        _initialMode = mode,
        _injectedServer = api != null {
     serverApi.onSessionLost = (_) {
-      _automaticOverview = null;
+      _setAutomaticOverview(null);
       _automaticAccount = null;
       _automaticRefreshing = null;
       if (!isManual) {
@@ -207,7 +207,7 @@ class AppState extends ChangeNotifier {
       if (a is Map && (a['id']?.toString() ?? '').isNotEmpty) {
         final loaded = ProviderAccount.from(a.cast<String, dynamic>());
         if (_automaticAccount?.id != loaded.id) {
-          _automaticOverview = null;
+          _setAutomaticOverview(null);
           _automaticRefreshing = null;
         }
         _automaticAccount = loaded;
@@ -228,7 +228,11 @@ class AppState extends ChangeNotifier {
     events = EventStream(
       serverApi,
       onEvent: (type, event) async {
-        if (!isManual) await _onEvent(type, event);
+        if (!isManual) {
+          await _onEvent(type, event);
+        } else {
+          await _onBackgroundServerEvent(type, event);
+        }
       },
       onLastId: (id) => _globalSp?.setString('lastEvent', id),
     );
@@ -290,7 +294,19 @@ class AppState extends ChangeNotifier {
   Overview? _automaticOverview;
   ProviderAccount? _automaticAccount;
   Future<Overview?>? _automaticRefreshing;
+  bool get automaticLoading => _automaticRefreshing != null;
   String automaticError = '';
+
+  void _setAutomaticOverview(Overview? ov) {
+    _automaticOverview = ov;
+    final sp = _globalSp;
+    if (sp == null) return;
+    if (ov == null) {
+      unawaited(sp.remove('automaticOverview'));
+    } else if (ov.j.isNotEmpty) {
+      unawaited(sp.setString('automaticOverview', jsonEncode(ov.j)));
+    }
+  }
   Catalog catalog = Catalog.fallback;
   DateTime? _catalogAt;
   Future<Catalog?>? _catalogLoading;
@@ -402,6 +418,10 @@ class AppState extends ChangeNotifier {
         if (cached != null) {
           _automaticAccount = ProviderAccount.from(jsonDecode(cached) as Json);
         }
+        final cachedOv = raw.getString('automaticOverview');
+        if (cachedOv != null) {
+          _automaticOverview = Overview.from(jsonDecode(cachedOv) as Json);
+        }
       } catch (_) {}
     }
     _restoreProfile();
@@ -506,7 +526,10 @@ class AppState extends ChangeNotifier {
 
   Future<void> _resumeProfile() async {
     final client = api, generation = _profileGeneration;
-    if (isManual && serverApi.hasSession) unawaited(refreshAutomaticOverview());
+    if (isManual && serverApi.hasSession) {
+      unawaited(refreshAutomaticOverview());
+      startEvents();
+    }
     if (isManual || serverBase.isNotEmpty) unawaited(loadCaps());
     if (_actionCommand != null && _actionAuthenticated(_actionCommand!)) {
       unawaited(_pollAction());
@@ -573,6 +596,14 @@ class AppState extends ChangeNotifier {
     return true;
   }
 
+  /// 允许首页Banner一键直达自动预约，不必先切到“我的”再找入口。
+  Future<bool> openAutomationFromHome() async {
+    if (_automationFlow) return false;
+    tab = 'me';
+    page = '';
+    return openAutomation();
+  }
+
   /// 自动预约只从“我的”的二级菜单进入，服务器配置使用独立的临时流程。
   Future<bool> openAutomation() async {
     if (tab != 'me' || page.isNotEmpty || _automationFlow) return false;
@@ -615,14 +646,15 @@ class AppState extends ChangeNotifier {
     if (_foreground == v) return;
     _foreground = v;
     if (v) {
+      _tick ??= Timer.periodic(const Duration(seconds: 1), (_) => _onTick());
       // 可能刚从系统设置返回：重新读取通知权限，并让原生层按新权限重新显示。
       unawaited(refreshLiveSupport().then((_) => live.reset()));
       if (loggedIn || serverApi.hasSession) unawaited(refresh());
       if (_actionCommand != null && _actionAuthenticated(_actionCommand!)) {
         unawaited(_pollAction());
       }
+      if (loggedIn || serverApi.hasSession) startEvents();
       if (loggedIn) {
-        startEvents();
         if (txn?.attemptId != null) _pollNow();
         if (txn != null && txn!.attemptId == null) unawaited(syncTxn());
         unawaited(loadTasks());
@@ -632,13 +664,17 @@ class AppState extends ChangeNotifier {
       }
     } else {
       events.stop();
+      _tick?.cancel();
+      _tick = null;
       _pollTimer?.cancel();
       _actionTimer?.cancel();
     }
   }
 
   void startEvents() {
-    if (!isManual && loggedIn && _foreground) events.start();
+    if (_foreground && serverApi.hasSession && (isManual || loggedIn)) {
+      events.start();
+    }
   }
 
   Future<void> _saveLocal(String key, String? value) async {
@@ -678,7 +714,7 @@ class AppState extends ChangeNotifier {
   void _sessionLost({bool clearStorage = true}) {
     if (clearStorage && !isManual) {
       _automaticAccount = null;
-      _automaticOverview = null;
+      _setAutomaticOverview(null);
       _automaticRefreshing = null;
       automaticError = '';
     }
@@ -876,7 +912,7 @@ class AppState extends ChangeNotifier {
       overview = ov;
       if (!isManual) {
         _automaticAccount = acc;
-        _automaticOverview = ov;
+        _setAutomaticOverview(ov);
         automaticError = '';
       }
       loadError = '';
@@ -951,12 +987,44 @@ class AppState extends ChangeNotifier {
         ) as Json,
       );
       if (!current() || _automaticAccount?.id != acc.id) return null;
-      _automaticOverview = loaded;
+      _setAutomaticOverview(loaded);
       automaticError = '';
       notifyListeners();
       return loaded;
     } on ApiError catch (e) {
       if (current()) {
+        if (!e.appAuth) {
+          // 学校接口慢或过期时，降级读取服务器本地 SQLite 任务列表，避免首页空白。
+          try {
+            final page = Page.from(
+              await serverApi.get(
+                '/tasks',
+                query: {'limit': '10'},
+                timeout: const Duration(seconds: 8),
+              ) as Json,
+              Task.new,
+            );
+            if (current()) {
+              final prev = _automaticOverview;
+              final mergedJson = <String, dynamic>{
+                ...?prev?.j,
+                'tasks': page.items.map((t) => t.j).toList(),
+              };
+              _setAutomaticOverview(
+                Overview(
+                  date: prev?.date ?? today,
+                  current: prev?.current ?? const [],
+                  future: prev?.future ?? const [],
+                  prefs: prev?.prefs ?? Preferences.from(const {}),
+                  dates: prev?.dates ?? const [],
+                  tasks: page.items,
+                  events: prev?.events ?? const [],
+                  j: mergedJson,
+                ),
+              );
+            }
+          } catch (_) {}
+        }
         automaticError = '自动预约结果暂未同步：${e.message}';
         notifyListeners();
       }
@@ -1205,6 +1273,8 @@ class AppState extends ChangeNotifier {
       ? _automaticOverview?.tasks ?? const []
       : overview?.tasks ?? const [];
 
+  bool isServerReservation(Reservation r) => _serverReservation(r);
+
   bool _serverReservation(Reservation r) =>
       _showAutomaticResults &&
       !reservations.any((own) => own.id == r.id) &&
@@ -1272,7 +1342,7 @@ class AppState extends ChangeNotifier {
     await _saveLocal('base', base);
     if (serverApi.hasSession && base != serverApi.base) {
       _automaticAccount = null;
-      _automaticOverview = null;
+      _setAutomaticOverview(null);
       _automaticRefreshing = null;
       automaticError = '';
       if (isManual) {
@@ -3313,6 +3383,36 @@ class AppState extends ChangeNotifier {
         unawaited(loadSchedule(force: true));
       default:
         if (type.startsWith('reservation.')) _refreshSoon();
+    }
+  }
+
+  /// 手动首页处于前台且已连接自动预约服务器时，收到事件后静默刷新自动预约结果。
+  Future<void> _onBackgroundServerEvent(String type, AppEvent e) async {
+    if (type == 'events.reset_required' ||
+        type.startsWith('reservation.') ||
+        type.startsWith('schedule.') ||
+        type.startsWith('provider.session_')) {
+      unawaited(refreshAutomaticOverview());
+      return;
+    }
+    if (type == 'task.succeeded') {
+      toast('定时预约成功');
+      signal();
+      unawaited(refreshAutomaticOverview());
+    } else if (type == 'task.failed' || type == 'task.expired') {
+      String msg = type == 'task.expired' ? '定时预约窗口已结束' : '定时预约未完成';
+      final id = e.data['task_id']?.toString() ?? e.taskId;
+      if (id != null) {
+        try {
+          final t = Task(await serverApi.get('/tasks/$id') as Json);
+          if (t.lastError != null) msg = '$msg：${t.lastError!.message}';
+        } catch (_) {}
+      }
+      toast(msg, error: true);
+      signal();
+      unawaited(refreshAutomaticOverview());
+    } else if (type.startsWith('task.')) {
+      unawaited(refreshAutomaticOverview());
     }
   }
 

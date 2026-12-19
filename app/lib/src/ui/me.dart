@@ -187,17 +187,38 @@ class AutomaticMenu extends StatelessWidget {
         .where((d) => d >= 1 && d <= 7)
         .map((d) => '周${weekNames[d - 1]}')
         .join('、');
+    final todayRes = app.homeReservations
+        .where((r) => r.date == app.today && !r.ended)
+        .firstOrNull;
+    String sub;
+    if (app.automaticError.isNotEmpty) {
+      sub = app.automaticError;
+    } else if (todayRes != null && app.serverApi.hasSession) {
+      sub = '今日已约 ${todayRes.seatName} 号 · ${hm(todayRes.start)}–${hm(todayRes.end)}';
+    } else if (enabled && s.nextRunAt != null) {
+      final at = s.nextRunAt!.toLocal();
+      final clock =
+          '${at.hour.toString().padLeft(2, '0')}:${at.minute.toString().padLeft(2, '0')}';
+      sub = '下次 ${fmtMD(ymd(at))} $clock · $days ${s.startTime}–${s.endTime}';
+    } else if (enabled) {
+      sub = '$days · ${s.startTime}–${s.endTime}';
+    } else {
+      sub = '设置重复星期和自习时段';
+    }
     return GroupCard(
       children: [
         RowField(
           label: '自动预约',
-          sub: enabled ? '$days · ${s.startTime}–${s.endTime}' : '设置重复星期和自习时段',
+          sub: sub,
           onTap: app.openAutomation,
           control: Row(
             mainAxisSize: MainAxisSize.min,
             spacing: 8,
             children: [
-              if (enabled) const ZChip('开启', tone: Tone.ok, dot: true),
+              if (app.automaticError.isNotEmpty)
+                const ZChip('待同步', tone: Tone.warn, dot: true)
+              else if (enabled)
+                const ZChip('开启', tone: Tone.ok, dot: true),
               const Chev(),
             ],
           ),

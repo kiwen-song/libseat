@@ -1,0 +1,15 @@
+{
+  "path": "/api/v1/me",
+  "connections": 16,
+  "seconds": 5.005,
+  "successes": 15614,
+  "errors": {},
+  "rps": 3119.98,
+  "p50_ms": 4.630279028788209,
+  "p95_ms": 10.075657162815332,
+  "p99_ms": 13.961605029180646,
+  "cpu_seconds": 4.36,
+  "cpu_us_per_request": 279.237,
+  "rss_mib": 18.891,
+  "client_cpu_seconds": 4.1125
+}

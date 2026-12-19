@@ -1,0 +1,28 @@
+[Unit]
+Description=libseat Rust API and task worker
+After=network-online.target libseat-ocr.service
+Wants=network-online.target libseat-ocr.service
+
+[Service]
+Type=simple
+User=libseat
+Group=libseat
+UMask=0077
+WorkingDirectory=/opt/libseat
+EnvironmentFile=/etc/libseat/libseat.env
+ExecStartPre=/opt/libseat/bin/libseat-server migrate
+ExecStart=/opt/libseat/bin/libseat-server serve
+Restart=on-failure
+RestartSec=3
+KillSignal=SIGTERM
+TimeoutStopSec=45
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/libseat
+MemoryHigh=192M
+MemoryMax=256M
+
+[Install]
+WantedBy=multi-user.target

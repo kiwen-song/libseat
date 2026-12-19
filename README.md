@@ -1,34 +1,56 @@
-# 座约
+# 座约 (Zuoyue)
 
-**项目已归档 · 2026-11-14。** 完整快照保存于私有仓库 [kiwen-song/libseat-server](https://github.com/kiwen-song/libseat-server)，包含 Flutter App、Go 服务端、Python OCR、部署与验证文档，以及 Android 1.1.0–1.1.5 安装包。归档范围、文件校验和恢复方法见 [项目归档记录](docs/project-archive.md)。
+辽宁大学图书馆座位预约应用与全栈 Rust 自动预约服务。
 
-辽宁大学图书馆预约 App，保留原生 Flutter 便当盒界面，提供两种独立服务。
+- **Flutter Android 客户端** (`app/` · `1.1.6+8`)：原生便当盒界面，支持手动直连学校与自动预约服务，冷启动秒开缓存 + SSE 实时同步 + Android 实况通知。
+- **Rust 服务端** (`backend-rust/`)：基于 Axum + Tokio + SQLite WAL 的自动预约 API、任务规划器、持久化执行器、租约 fencing 与周期调度。
+- **Rust OCR 服务** (`backend-rust/ocr-rust/`)：基于 `ort`（静态链接 ONNX Runtime 1.31）的独立验证码识别服务，零 Python 运行时依赖。
 
-| 服务 | 执行位置 | 使用方式 |
-|---|---|---|
-| 手动预约 | 手机直接请求学校 | 默认模式，直接登录、找座、点选验证码、预约和管理自习，无需部署服务器 |
-| 自动预约 | Go 服务器 | 从“我的 → 自动预约”进入，连接自己的 HTTPS 服务器并登录，设置重复星期和自习起止时间，手机离线也可执行 |
+## 性能亮点
 
-两种服务分别保存登录会话、预约偏好和待核验记录。手动预约在学校确认密码正确后把密码加密保存在本机，登录过期只需输入验证码；自动预约保存密码需要单独授权服务器。Android 上今天的预约会以实况通知显示在锁屏、通知栏和系统胶囊（超级岛 / 流体云 / 灵动胶囊）。
+在 2048 用户 / 40960 暂停任务、单核 16 并发的同机基准测试中，相比原 Go 实现（完整数据见 [docs/rust-performance/summary.json](docs/rust-performance/summary.json)）：
 
-## 目录
+| 工作负载 | Go RPS | Rust RPS | 提升倍数 | P95 延迟 | CPU/请求 |
+|---|---:|---:|---:|---:|---:|
+| 健康检查 `/health/live` | 4,606 | **7,497** | **1.63×** | 7.31 → **4.96 ms** | **-64.1%** |
+| 用户查询 `/api/v1/me` | 860 | **3,282** | **3.82×** | 33.92 → **9.96 ms** | **-76.7%** |
+| 任务分页 `/api/v1/tasks?limit=20` | 323 | **1,311** | **4.06×** | 65.06 → **21.46 ms** | **-78.3%** |
 
-- [`app/`](app/README.md)：Flutter Android App，以及手机直连学校协议实现。
-- [`backend-go/`](backend-go/README.md)：自动预约 API、任务执行器、SQLite 和 OCR 服务。
-- [`docs/app-progress.md`](docs/app-progress.md)：最新开发进度、验证范围和安装包说明。
-- [`docs/project-archive.md`](docs/project-archive.md)：最终归档记录、文件清单与恢复说明。
-- `data/`：原项目本地账号与运行数据，由 Git 忽略，保存在开发电脑。
+OCR 服务迁移至 Rust `ort` 后：
+- 服务器彻底移除 Python 3 与 373 MB `.venv`，`/opt/libseat` 占用从 **385 MB 降至 120 MB**；
+- `libseat-ocr.service` 线上常驻内存从 **179.4 MiB 降至 128.9 MiB**；
+- 消除循环内 PNG 编解码，双模型共享一次预处理，增加候选框剪枝与早退。
 
-## 使用
+## 目录结构
 
-安装 [Android APK · 1.1.5](app/releases/zuoyue-1.1.5.apk) 后默认使用手动预约，输入图书馆学号、密码和登录验证码。手机需要能访问学校预约网站；手动服务无需填写座约服务器地址。
+```text
+app/                  Flutter Android 客户端 (手动直连 + 自动预约 + 实况通知)
+backend-rust/         Rust API 服务端、SQLite 迁移、部署配置与压测脚本
+backend-rust/ocr-rust/ Rust ONNX Runtime OCR 服务 (替代原 Python OCR)
+docs/                 迁移报告、复查记录与性能测试数据
+```
 
-手动预约的“自己选座”先筛选房间和开始时间。房间默认取已保存的偏好，可临时增删或调整优先级；座位按该开始时间起的最长连续可预约时长降序排列，每次最多 6 小时。同等时长按房间优先级、座位号排序。选定座位后按列表中的完整起止时间预约，临时筛选不覆盖保存的偏好。
+## 快速开始
 
-自动预约入口位于“我的”页的实况通知上方。规则和服务器地址保存后可在下次打开时继续查看；所选星期预约当日座位，服务器在 06:30–07:00 内分散执行。自习起止时间独立设置，每次最多 6 小时。服务器确认的预约在重新打开 App 后同步到首页和 Android 实况通知，手动服务的首页也能显示同一账号的自动预约结果。安装包校验见 [SHA-256](app/releases/zuoyue-1.1.5.apk.sha256)。
+### Android 客户端
+前往 [GitHub Releases](https://github.com/kiwen-song/libseat-server/releases) 下载最新 APK（当前版本 `v1.1.6`），本地构建：
 
-“我的 → 自动预约”需要已部署的 `backend-go` 服务。服务器账号、偏好和记录在这条二级流程内管理；返回箭头、Android 返回键和底部导航退出时恢复手动预约的账号与本次安排。普通启动和覆盖升级均从手动预约进入，首页操作服务器预约也不会切换整个 App 的模式。阿里云 2 核 2 GB + EdgeOne 推荐用 Nginx、systemd 和 SQLite 直接部署，见 [ECS 部署说明](backend-go/docs/ecs-edgeone.md)。本轮只适配 Android。
+```bash
+cd app
+flutter test
+flutter build apk --release
+```
 
-学校接口仍为 HTTP，App 为 `libseat.lnu.edu.cn` 配置专用例外；自动服务正式版仍要求 HTTPS。原生请求直接实现学校 AES 加密、HMAC 签名与验证码，不依赖浏览器 CORS 或本地代理。
+### Rust 服务端
+```bash
+cd backend-rust
+cargo test --locked
+cargo build --release --locked
+```
 
-构建、签名和模拟验收方法见 [App 说明](app/README.md)。
+### Rust OCR 服务
+见 [backend-rust/ocr-rust/README.md](backend-rust/ocr-rust/README.md)。
+
+## 开源说明
+
+本项目仅供学习与个人便利使用，不包含任何真实账号、密钥或学校数据。
