@@ -168,7 +168,6 @@ class MePage extends StatelessWidget {
             ),
           ),
         ),
-        const Cell(child: AutomaticMenu()),
         if (app.liveSupport.available) const Cell(child: LiveCard()),
       ],
     );

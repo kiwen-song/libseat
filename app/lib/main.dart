@@ -252,9 +252,17 @@ class _RootState extends State<Root>
                     : (mq.padding.bottom - 4).clamp(16, double.infinity),
                 child: Center(
                   child: Dock(
-                    index: app.tab == 'me' ? 1 : 0,
+                    index: app.inAutomation ? 1 : (app.tab == 'me' ? 2 : 0),
                     locked: locked,
-                    onTap: (i) => app.go(i == 1 ? 'me' : 'home'),
+                    onTap: (i) {
+                      if (i == 0) {
+                        app.go('home');
+                      } else if (i == 1) {
+                        app.openAutomationFromHome();
+                      } else {
+                        app.go('me');
+                      }
+                    },
                   ),
                 ),
               ),

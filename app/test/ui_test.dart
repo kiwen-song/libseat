@@ -24,7 +24,7 @@ void main() {
   for (final width in [360.0, 390.0, 430.0]) {
     for (final theme in ['light', 'dark']) {
       testWidgets(
-        'automatic entry appears only in My above live settings at ${width.toInt()}px in $theme',
+        'automatic tab lives in top-level Dock at ${width.toInt()}px in $theme',
         (tester) async {
           tester.view.physicalSize = Size(width, 900);
           tester.view.devicePixelRatio = 1;
@@ -46,15 +46,10 @@ void main() {
             expect(find.byTooltip('更多选项'), findsNothing);
             expect(find.byTooltip('刷新预约'), findsOneWidget);
             expect(
-              find.text('自动预约'),
-              page == 'me' ? findsOneWidget : findsNothing,
+              find.descendant(of: find.byType(Dock), matching: find.text('自动')),
+              findsOneWidget,
             );
-            if (page == 'me') {
-              expect(
-                tester.getTopLeft(find.byType(AutomaticMenu)).dy,
-                lessThan(tester.getTopLeft(find.byType(LiveCard)).dy),
-              );
-            }
+            expect(find.byType(AutomaticMenu), findsNothing);
             expect(tester.takeException(), isNull, reason: page);
           }
           await tester.pumpWidget(const SizedBox.shrink());
@@ -101,10 +96,9 @@ void main() {
       state.draftTouched = true;
       await tester.pumpWidget(ZuoyueApp(state: state));
       await tester.pump(const Duration(milliseconds: 800));
-      state.go('me');
-      await tester.pump(const Duration(milliseconds: 400));
-      await tester.ensureVisible(find.text('自动预约'));
-      await tester.tap(find.text('自动预约'));
+      await tester.tap(
+        find.descendant(of: find.byType(Dock), matching: find.text('自动')),
+      );
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 800));
       expect(state.isManual, isFalse);

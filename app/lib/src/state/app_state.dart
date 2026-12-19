@@ -596,9 +596,12 @@ class AppState extends ChangeNotifier {
     return true;
   }
 
-  /// 允许首页Banner一键直达自动预约，不必先切到“我的”再找入口。
+  /// 从底部 Dock 或首页 Banner 一键直达自动预约一级页。
   Future<bool> openAutomationFromHome() async {
-    if (_automationFlow) return false;
+    if (_automationFlow) {
+      if (page != 'automation') go('me', 'automation');
+      return true;
+    }
     tab = 'me';
     page = '';
     return openAutomation();

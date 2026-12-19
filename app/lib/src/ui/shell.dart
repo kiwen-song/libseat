@@ -71,7 +71,7 @@ class Dock extends StatelessWidget {
   final ValueChanged<int> onTap;
   final bool locked;
 
-  static const items = [('seat', '预约'), ('person', '我的')];
+  static const items = [('seat', '预约'), ('clock', '自动'), ('person', '我的')];
 
   @override
   Widget build(BuildContext context) {
