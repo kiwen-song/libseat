@@ -9,6 +9,7 @@ use sha2::{Digest, Sha256};
 use std::collections::HashSet;
 pub const SCHOOL_OPENING_START_MINUTE: i64 = 6 * 60 + 35;
 pub const SCHOOL_OPENING_END_MINUTE: i64 = 6 * 60 + 45;
+pub const SCHOOL_OPENING_WINDOW_SECONDS: i64 = 600;
 pub fn s<'a>(v: &'a Value, k: &str) -> &'a str {
     v[k].as_str().unwrap_or("")
 }
@@ -263,6 +264,11 @@ pub fn schedule(v: &mut Value, max_window: i64) -> Result<()> {
     }
     if n(v, "window_seconds") == 0 {
         v["window_seconds"] = json!(300);
+    }
+    if s(v, "timing_mode") == "school_opening"
+        && n(v, "window_seconds") < SCHOOL_OPENING_WINDOW_SECONDS
+    {
+        v["window_seconds"] = json!(SCHOOL_OPENING_WINDOW_SECONDS.min(max_window));
     }
     if n(v, "window_seconds") < 1 || n(v, "window_seconds") > max_window {
         return Err(ApiError::invalid());

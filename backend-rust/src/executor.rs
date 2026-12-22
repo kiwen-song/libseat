@@ -277,6 +277,8 @@ impl Service {
         if self.checkpoint(l).await? {
             return Ok(());
         }
+        let svc = self.clone();
+        let opening_confirmed = error.kind == "no_seats" || error.code == "NO_SEATS_AVAILABLE";
         self.guarded(l, "tasks", &l.id, move |c, r| {
             if r.status == "reconciling" {
                 return Err(store::uncertain());
@@ -338,7 +340,11 @@ impl Service {
                     "task.failed"
                 },
                 json!({"task_id":r.id,"status":status}),
-            )
+            )?;
+            if opening_confirmed {
+                svc.release_school_opening_schedules(c, r.schedule.as_deref())?;
+            }
+            Ok(())
         })
         .await
     }
@@ -1294,7 +1300,7 @@ start_ledger(c,&l2,&r,json!({"upstream_reservation_id":upstream2,"action":action
                     )?;
 
                     if !operation {
-                        svc.wake_school_opening(c, &task)?;
+                        svc.release_school_opening_schedules(c, task.schedule.as_deref())?;
                     }
                 }
                 store::emit(
@@ -1313,8 +1319,12 @@ start_ledger(c,&l2,&r,json!({"upstream_reservation_id":upstream2,"action":action
             })
             .await
     }
-    fn wake_school_opening(&self, c: &Connection, completed: &Record) -> Result<()> {
-        let Some(schedule_id) = completed.schedule.as_deref() else {
+    pub fn release_school_opening_schedules(
+        &self,
+        c: &Connection,
+        schedule_id: Option<&str>,
+    ) -> Result<()> {
+        let Some(schedule_id) = schedule_id else {
             return Ok(());
         };
         let mode: Option<String> = c
@@ -1370,6 +1380,8 @@ start_ledger(c,&l2,&r,json!({"upstream_reservation_id":upstream2,"action":action
     }
     pub async fn reschedule_school_opening(&self) -> Result<()> {
         let at = now();
+        let window =
+            domain::SCHOOL_OPENING_WINDOW_SECONDS.min(self.config.max_window.as_secs() as i64);
         self.db
             .write(move |c| {
                 let ids = c
@@ -1383,13 +1395,20 @@ start_ledger(c,&l2,&r,json!({"upstream_reservation_id":upstream2,"action":action
                     .collect::<std::result::Result<Vec<_>, _>>()?;
                 for sid in ids {
                     let mut r = Record::get(c, "schedules", &sid, "")?;
-                    if r.next.is_none_or(|t| t <= at) {
-                        continue;
+                    let mut changed = false;
+                    if n(&r.data, "window_seconds") < window {
+                        r.data["window_seconds"] = json!(window);
+                        changed = true;
                     }
-                    let (next, _) = domain::next_occurrence(&r.data, at - 1)?;
-                    if r.next != Some(next.at) {
-                        r.next = Some(next.at);
-                        r.data["next_run_at"] = json!(timestamp(next.at));
+                    if r.next.is_some_and(|t| t > at) {
+                        let (next, _) = domain::next_occurrence(&r.data, at - 1)?;
+                        if r.next != Some(next.at) {
+                            r.next = Some(next.at);
+                            r.data["next_run_at"] = json!(timestamp(next.at));
+                            changed = true;
+                        }
+                    }
+                    if changed {
                         r.update(c)?;
                     }
                 }

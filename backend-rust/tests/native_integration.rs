@@ -1111,6 +1111,7 @@ async fn task_commands_schedules_and_session_rotation_are_native() {
     let(status,schedule,_)=h.call("POST","/api/v1/schedules",json!({"provider_account_id":account,"timezone":"Asia/Shanghai","weekdays":[1,2,3,4,5,6,7],"timing_mode":"school_opening","arrangement":template,"retry_policy":{},"window_seconds":300}),token,None,Some("schedule1")).await;
     assert_eq!(status, 201, "{schedule}");
     assert_eq!(schedule["data"]["times"], json!([]));
+    assert_eq!(schedule["data"]["window_seconds"], 600);
     let (_, rotated, _) = h
         .call(
             "POST",
@@ -1213,6 +1214,58 @@ async fn booking_plan_falls_back_to_any_seat_in_same_room() {
         plan["data"]["arrangement_snapshot"]["targets"][0]["seat_names"],
         json!(["99"])
     );
+}
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn opening_confirmation_releases_waiting_schedules_only_for_today() {
+    let h = Harness::new().await;
+    let auth = h.login("release-test").await;
+    let user = s(&auth["user"], "id").to_owned();
+    let at = now();
+    let svc = h.svc.clone();
+    h.svc
+        .db
+        .write(move |c| {
+            let insert = |id: &str,
+                          status: &str,
+                          timing_mode: &str,
+                          next_at: i64|
+             -> Result<(), libseat_server::error::ApiError> {
+                let mut r = libseat_server::store::Record::new(
+                    "schedules",
+                    &user,
+                    None,
+                    status,
+                    json!({
+                        "id": id,
+                        "timing_mode": timing_mode,
+                        "enabled": status == "enabled",
+                        "deleted": false,
+                        "next_run_at": timestamp(next_at)
+                    }),
+                );
+                r.next = Some(next_at);
+                r.insert(c)
+            };
+            insert("sch_done", "enabled", "school_opening", at)?;
+            insert("sch_wait", "enabled", "school_opening", at + 5000)?;
+            insert("sch_disabled", "disabled", "school_opening", at + 5000)?;
+            insert("sch_tomorrow", "enabled", "school_opening", at + 86400000)?;
+            insert("sch_clock", "enabled", "clock", at + 5000)?;
+            svc.release_school_opening_schedules(c, Some("sch_done"))?;
+            Ok(())
+        })
+        .await
+        .unwrap();
+    let wait = h
+        .svc
+        .read_record("schedules", "sch_wait", "")
+        .await
+        .unwrap();
+    assert!(wait.next.unwrap() <= now());
+    for id in ["sch_disabled", "sch_tomorrow", "sch_clock"] {
+        let r = h.svc.read_record("schedules", id, "").await.unwrap();
+        assert!(r.next.unwrap() > now(), "{id} should not be released");
+    }
 }
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn manual_challenges_library_devices_and_events() {
