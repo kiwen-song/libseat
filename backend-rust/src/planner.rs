@@ -117,7 +117,8 @@ pub async fn plan(provider: &Provider, session: &Session, mut a: Value) -> Resul
     }
     let mut stats: HashMap<String, Vec<Value>> = HashMap::new();
     let mut cache: HashMap<String, Vec<Value>> = HashMap::new();
-    for target in array(&a["targets"]) {
+    let targets = domain::expand_targets(array(&a["targets"]));
+    for target in &targets {
         let room = array(&filters["rooms"])
             .iter()
             .find(|r| {

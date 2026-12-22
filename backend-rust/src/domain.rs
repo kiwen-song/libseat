@@ -6,6 +6,9 @@ use chrono::{DateTime, Datelike, Duration, NaiveDate, TimeZone, Utc};
 use chrono_tz::Tz;
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
+use std::collections::HashSet;
+pub const SCHOOL_OPENING_START_MINUTE: i64 = 6 * 60 + 35;
+pub const SCHOOL_OPENING_END_MINUTE: i64 = 6 * 60 + 45;
 pub fn s<'a>(v: &'a Value, k: &str) -> &'a str {
     v[k].as_str().unwrap_or("")
 }
@@ -86,6 +89,31 @@ pub fn template(v: &Value, unattended: bool) -> Result<()> {
         return Err(ApiError::invalid());
     }
     Ok(())
+}
+pub fn expand_targets(targets: &[Value]) -> Vec<Value> {
+    let key = |t: &Value| (s(t, "building_id").to_owned(), s(t, "room_id").to_owned());
+    let fallback_rooms: HashSet<(String, String)> = targets
+        .iter()
+        .filter(|t| array(&t["seat_names"]).is_empty())
+        .map(key)
+        .collect();
+    let mut added: HashSet<(String, String)> = HashSet::new();
+    let mut out = targets.to_vec();
+    for t in targets {
+        if array(&t["seat_names"]).is_empty() {
+            continue;
+        }
+        let room = key(t);
+        if fallback_rooms.contains(&room) || !added.insert(room.clone()) {
+            continue;
+        }
+        out.push(json!({
+            "building_id": room.0,
+            "room_id": room.1,
+            "seat_names": []
+        }));
+    }
+    out
 }
 pub fn arrangement(v: &mut Value, unattended: bool) -> Result<()> {
     if s(v, "timezone").is_empty() {
@@ -273,7 +301,7 @@ pub fn next_occurrence(v: &Value, after: i64) -> Result<(Occurrence, Vec<Value>)
         let label = date.format("%Y-%m-%d").to_string();
         let opening = s(v, "timing_mode") == "school_opening";
         let times = if opening {
-            vec![json!("06:30")]
+            vec![json!(clock(SCHOOL_OPENING_START_MINUTE))]
         } else {
             array(&v["times"]).to_vec()
         };
@@ -298,8 +326,10 @@ pub fn next_occurrence(v: &Value, after: i64) -> Result<(Occurrence, Vec<Value>)
             );
             let mut at = at.timestamp_millis();
             if opening {
-                let seconds =
-                    (hm(s(&v["arrangement"], "start_time"), false)? - 390).clamp(0, 30) * 60;
+                let seconds = (hm(s(&v["arrangement"], "start_time"), false)?
+                    - SCHOOL_OPENING_START_MINUTE)
+                    .clamp(0, SCHOOL_OPENING_END_MINUTE - SCHOOL_OPENING_START_MINUTE)
+                    * 60;
                 let digest = Sha256::digest(key.as_bytes());
                 let jitter =
                     u64::from_be_bytes(digest[..8].try_into().unwrap()) % seconds.max(1) as u64;

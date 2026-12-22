@@ -6,8 +6,8 @@ use crate::{
     service::{Account, Service, attempt_value, task_value},
     store::{self, Lease, Record, id, now},
 };
-use chrono::{Timelike, Utc};
-use rusqlite::{OptionalExtension, params};
+use chrono::{DateTime, Timelike, Utc};
+use rusqlite::{Connection, OptionalExtension, params};
 use serde_json::{Value, json};
 use std::{collections::HashSet, sync::atomic::Ordering, time::Duration};
 impl Service {
@@ -1292,6 +1292,10 @@ start_ledger(c,&l2,&r,json!({"upstream_reservation_id":upstream2,"action":action
                         "task.succeeded",
                         json!({"task_id":l.id,"reservation_id":saved["id"]}),
                     )?;
+
+                    if !operation {
+                        svc.wake_school_opening(c, &task)?;
+                    }
                 }
                 store::emit(
                     c,
@@ -1306,6 +1310,90 @@ start_ledger(c,&l2,&r,json!({"upstream_reservation_id":upstream2,"action":action
                     },
                     json!({"resource_id":rid,"reservation_id":saved["id"]}),
                 )
+            })
+            .await
+    }
+    fn wake_school_opening(&self, c: &Connection, completed: &Record) -> Result<()> {
+        let Some(schedule_id) = completed.schedule.as_deref() else {
+            return Ok(());
+        };
+        let mode: Option<String> = c
+            .query_row(
+                "SELECT json_extract(data,'$.timing_mode') FROM schedules WHERE id=?",
+                [schedule_id],
+                |r| r.get::<_, Option<String>>(0),
+            )
+            .optional()?
+            .flatten();
+        if mode.as_deref() != Some("school_opening") {
+            return Ok(());
+        }
+        let at = now();
+        let tz = chrono_tz::Asia::Shanghai;
+        let Some(today) =
+            DateTime::from_timestamp_millis(at).map(|v| v.with_timezone(&tz).date_naive())
+        else {
+            return Ok(());
+        };
+        let rows = c
+            .prepare(
+                "SELECT id,next_at FROM schedules WHERE status='enabled' AND next_at>? AND id<>? \
+                 AND json_extract(data,'$.timing_mode')='school_opening' \
+                 AND json_extract(data,'$.enabled')=1 \
+                 AND COALESCE(json_extract(data,'$.deleted'),0)=0",
+            )?
+            .query_map(params![at, schedule_id], |r| {
+                Ok((r.get::<_, String>(0)?, r.get::<_, i64>(1)?))
+            })?
+            .collect::<std::result::Result<Vec<_>, _>>()?;
+        let mut released = 0;
+        for (sid, next_at) in rows {
+            if DateTime::from_timestamp_millis(next_at).map(|v| v.with_timezone(&tz).date_naive())
+                != Some(today)
+            {
+                continue;
+            }
+            let mut r = Record::get(c, "schedules", &sid, "")?;
+            r.next = Some(at);
+            r.data["next_run_at"] = json!(timestamp(at));
+            r.update(c)?;
+            released += 1;
+        }
+        if released > 0 {
+            tracing::info!(
+                released,
+                schedule_id,
+                "school opening confirmed; released waiting schedules"
+            );
+        }
+        Ok(())
+    }
+    pub async fn reschedule_school_opening(&self) -> Result<()> {
+        let at = now();
+        self.db
+            .write(move |c| {
+                let ids = c
+                    .prepare(
+                        "SELECT id FROM schedules WHERE status='enabled' \
+                         AND json_extract(data,'$.timing_mode')='school_opening' \
+                         AND json_extract(data,'$.enabled')=1 \
+                         AND COALESCE(json_extract(data,'$.deleted'),0)=0",
+                    )?
+                    .query_map([], |r| r.get::<_, String>(0))?
+                    .collect::<std::result::Result<Vec<_>, _>>()?;
+                for sid in ids {
+                    let mut r = Record::get(c, "schedules", &sid, "")?;
+                    if r.next.is_none_or(|t| t <= at) {
+                        continue;
+                    }
+                    let (next, _) = domain::next_occurrence(&r.data, at - 1)?;
+                    if r.next != Some(next.at) {
+                        r.next = Some(next.at);
+                        r.data["next_run_at"] = json!(timestamp(next.at));
+                        r.update(c)?;
+                    }
+                }
+                Ok(())
             })
             .await
     }

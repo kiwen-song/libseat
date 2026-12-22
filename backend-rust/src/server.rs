@@ -223,6 +223,10 @@ async fn run() -> Result<(), String> {
         .await
         .map_err(|_| "restart maintenance failed")?;
 
+    svc.reschedule_school_opening()
+        .await
+        .map_err(|_| "restart schedule refresh failed")?;
+
     let listener = tokio::net::TcpListener::bind(svc.config.addr)
         .await
         .map_err(|_| "cannot bind HTTP listener")?;

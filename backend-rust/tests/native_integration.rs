@@ -1165,7 +1165,54 @@ fn strict_contract_and_dst_jitter_are_compatible() {
         .unwrap()
         .0;
     assert_eq!(a.at, b.at);
-    assert!(a.clock.as_str() >= "06:30:00" && a.clock.as_str() < "07:00:00");
+    assert!(a.clock.as_str() >= "06:35:00" && a.clock.as_str() < "06:45:00");
+}
+#[test]
+fn explicit_targets_keep_priority_before_same_room_fallback() {
+    let targets = vec![
+        json!({"building_id":"2","room_id":"29","seat_names":["58","68"]}),
+        json!({"building_id":"2","room_id":"30","seat_names":["180"]}),
+    ];
+    assert_eq!(
+        libseat_server::domain::expand_targets(&targets),
+        vec![
+            json!({"building_id":"2","room_id":"29","seat_names":["58","68"]}),
+            json!({"building_id":"2","room_id":"30","seat_names":["180"]}),
+            json!({"building_id":"2","room_id":"29","seat_names":[]}),
+            json!({"building_id":"2","room_id":"30","seat_names":[]}),
+        ]
+    );
+    let explicit_fallback = vec![
+        json!({"building_id":"2","room_id":"29","seat_names":["58"]}),
+        json!({"building_id":"2","room_id":"29","seat_names":[]}),
+        json!({"building_id":"2","room_id":"30","seat_names":[]}),
+    ];
+    assert_eq!(
+        libseat_server::domain::expand_targets(&explicit_fallback),
+        explicit_fallback
+    );
+}
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn booking_plan_falls_back_to_any_seat_in_same_room() {
+    let h = Harness::new().await;
+    let auth = h.login("fallback-plan").await;
+    let token = s(&auth, "access_token");
+    let account = s(&auth["provider_account"], "id");
+    let mut a = arrangement(account);
+    a["targets"] = json!([{
+        "building_id":"2",
+        "room_id":"29",
+        "seat_names":["99"]
+    }]);
+    let (status, plan, _) = h
+        .call("POST", "/api/v1/booking-plans", a, token, None, None)
+        .await;
+    assert_eq!(status, 201, "{plan}");
+    assert_eq!(plan["data"]["actual"]["seat_name"], "64", "{plan}");
+    assert_eq!(
+        plan["data"]["arrangement_snapshot"]["targets"][0]["seat_names"],
+        json!(["99"])
+    );
 }
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn manual_challenges_library_devices_and_events() {

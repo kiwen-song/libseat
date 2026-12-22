@@ -4304,7 +4304,7 @@
             "clock",
             "school_opening"
           ],
-          "description": "clock（默认）或 school_opening；后者由服务器在上海时间 06:30–07:00 分散执行，所选星期预约当日座位"
+          "description": "clock（默认）或 school_opening；后者由服务器在上海时间 06:35–06:45 分散执行，所选星期预约当日座位"
         },
         "times": {
           "type": "array",

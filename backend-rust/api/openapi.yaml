@@ -6956,7 +6956,7 @@ paths:
       tags:
       - schedules
       summary: 创建周周期规则
-      description: school_opening 在所选星期的上海时间 06:30–07:00 分散执行并预约当日座位，早于 07:00 的自习缩小执行窗口；执行点持久化，重启不重新抽取。clock
+      description: school_opening 在所选星期的上海时间 06:35–06:45 分散执行并预约当日座位，早于 06:45 的自习缩小执行窗口；执行点持久化，重启不重新抽取。clock
         保留指定时间模式与 DST 处理。每次 occurrence 持久化独立 Task。
       security:
       - appBearer: []
@@ -11236,7 +11236,7 @@ components:
           enum:
           - clock
           - school_opening
-          description: clock（默认）或 school_opening；后者由服务器在上海时间 06:30–07:00 分散执行，所选星期预约当日座位
+          description: clock（默认）或 school_opening；后者由服务器在上海时间 06:35–06:45 分散执行，所选星期预约当日座位
         times:
           type: array
           items:
