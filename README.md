@@ -1,6 +1,6 @@
 # 座约 (Zuoyue)
 
-辽宁大学图书馆座位预约应用与全栈 Rust 自动预约服务。
+图书馆座位预约应用与全栈 Rust 自动预约服务。
 
 - **Flutter Android 客户端** (`app/` · `1.1.6+8`)：原生便当盒界面，支持手动直连学校与自动预约服务，冷启动秒开缓存 + SSE 实时同步 + Android 实况通知。
 - **Rust 服务端** (`backend-rust/`)：基于 Axum + Tokio + SQLite WAL 的自动预约 API、任务规划器、持久化执行器、租约 fencing 与周期调度。
